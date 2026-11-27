@@ -1,0 +1,84 @@
+{
+  "name": "Claude AI-native SDLC playbook",
+  "stages": [
+    { "id": "planning", "number": "01", "name": "Planning & requirements" },
+    { "id": "design", "number": "02", "name": "Design & architecture" },
+    { "id": "build", "number": "03", "name": "Programming & building" },
+    { "id": "quality", "number": "04", "name": "Tests & quality assurance" },
+    { "id": "delivery", "number": "05", "name": "Deployment & maintenance" }
+  ],
+  "items": [
+    {
+      "id": "intent-artifact",
+      "name": "Human-approved intent.md",
+      "detail": "Capture an originator's idea as a version-controlled intent.md; a product owner reviews it before it triggers design.",
+      "stage": "planning",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "skills-guided-spec",
+      "name": "Skills-guided design spec",
+      "detail": "Claude turns accepted intent into a requirements and design spec, constrained by organizational skills and reviewed by the product owner.",
+      "stage": "design",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "plan-mode",
+      "name": "Plan mode & CLAUDE.md",
+      "detail": "Claude Code proposes an implementation plan before editing; repository instructions capture conventions, commands, and architecture.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "versioned-skills-hooks",
+      "name": "Versioned skills & hooks",
+      "detail": "Skills encode shared institutional knowledge; hooks enforce deterministic build-time guardrails and approval gates.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "parallel-worktrees",
+      "name": "Parallel worktrees & agents",
+      "detail": "Run independent Claude Code sessions in separate worktrees and use scoped subagents for repeatable tasks.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "verification-loop",
+      "name": "Agent verification loop",
+      "detail": "Give each session runnable tests, builds, or visual checks so it can verify and correct its work before human review.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "continuous-evals",
+      "name": "Continuous agent evals",
+      "detail": "Run evaluations in CI when prompts, skills, hooks, or models change, and turn production incidents into regression cases.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "agentic-pr-review",
+      "name": "Agentic PR review & gates",
+      "detail": "Apply consistent review passes and enforce governance as agents act, while reserving approval for human code owners and release gates.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "production-feedback-loop",
+      "name": "Production feedback loop",
+      "detail": "Agents monitor live deployments; breached control bands feed diagnosis and a new intent back into the lifecycle.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    }
+  ]
+}

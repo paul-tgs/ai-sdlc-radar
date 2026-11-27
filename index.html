@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>AI-native SDLC Radar</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="diagram-shell" aria-label="AI-native SDLC Radar">
+        <header class="page-header">
+          <div class="page-header-topline">
+            <div class="eyebrow">A living engineering system</div>
+            <div class="data-source-control">
+              <label class="data-source-selector" for="data-source">
+                <span>Data source</span>
+                <select id="data-source" name="data-source">
+                  <option value="demo">demo</option>
+                  <option value="human">human</option>
+                  <option value="claude-playbook">Claude playbook</option>
+                </select>
+              </label>
+              <div
+                id="source-urls"
+                class="source-urls"
+                role="group"
+                aria-label="URLs from selected data source"
+                aria-live="polite"
+              ></div>
+            </div>
+          </div>
+          <h1>AI-native <span>SDLC</span> Radar</h1>
+          <p class="intro">Explore the capabilities and stack choices across the AI-enabled software development lifecycle.</p>
+        </header>
+        <div id="diagram" class="diagram" aria-live="polite"></div>
+      </section>
+
+      <footer>
+        <span>Five lifecycle quadrants · four status rings</span>
+      </footer>
+    </main>
+  </body>
+</html>

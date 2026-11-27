@@ -1,0 +1,69 @@
+# AI-native SDLC Radar
+
+A static, JSON-driven lifecycle diagram. Use the data-source dropdown to switch
+between the `demo` roadmap, `human` (a lifecycle map of the
+[Human AI dev rig](https://github.com/gethuman-sh/human)), and the
+[Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
+
+## Run locally
+
+From this directory, start a static server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000>. Serving over HTTP is needed because the page
+loads the JSON with `fetch`.
+
+## Tests
+
+Install the development dependency and run the test suite:
+
+```sh
+npm install
+npm test
+```
+
+## Code structure
+
+- `app.js` synchronizes the selected roadmap source with the URL and loads its data.
+- `radar-view.js` validates data and assembles the chart and item popover.
+- `radar-svg.js` builds the SVG radar; `zoom-controls.js` handles pan and zoom.
+- `roadmap.js` contains source configuration and roadmap validation; `dom.js`
+  provides shared HTML and SVG element helpers.
+
+## Roadmap data
+
+- Each source has a JSON file in `data/` and uses the same roadmap schema.
+  Edit `data/ai-sdlc.json` to describe your own setup.
+- Share or bookmark a source with `#demo`, `#human`, or `#claude-playbook`; the
+  dropdown and browser back/forward navigation stay in sync with the URL.
+- `stages` defines the lifecycle quadrants; each has a display name.
+- Each `items` entry belongs to a stage and uses one radar status:
+  `adopt`, `trial`, `assess`, or `hold`.
+- Add an optional `url` to an item to show a link to its software in the hover
+  card. The selected source's reference URL appears below the data-source
+  selector, if it has one. Links open in a new tab.
+- Item names remain visible beside their radar points, following each point's
+  radial direction outward. Labels flip on the lower half of the radar to stay
+  readable. Hover a point or
+  keyboard-focus it to open its detail card.
+- Give each stage and item a unique `id`.
+
+The radar has one quadrant per lifecycle stage and four status rings ordered
+from the center outward: **Adopt**, **Trial**, **Assess**, and **Hold**. Their
+labels appear on the upper vertical segment divider, centered within their
+respective rings. Within each stage, items sharing a status are evenly spaced
+along that status ring. Hover anywhere within a ring band to highlight that
+status across all lifecycle stages and gray out the other rings. Focusing an
+item or hovering a status label highlights its ring as well. Item labels are
+centered on their markers' radial axes and wrap more tightly when they would
+overlap a stage heading. Use the mouse wheel or a pinch gesture to zoom, and
+drag to pan; reverse the wheel or pinch to zoom back out. Each lifecycle stage
+label follows a larger, concentric curve outside the radar and is centered on
+its segment.
+
+The example statuses are illustrative, not an assessment of your team's
+current tooling. The model proxy and router are combined as a single
+**Model gateway** capability to avoid listing overlapping roles.

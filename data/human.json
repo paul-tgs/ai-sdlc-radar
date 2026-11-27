@@ -1,0 +1,84 @@
+{
+  "name": "human",
+  "stages": [
+    { "id": "planning", "number": "01", "name": "Planning & requirements" },
+    { "id": "design", "number": "02", "name": "Design & architecture" },
+    { "id": "build", "number": "03", "name": "Programming & building" },
+    { "id": "quality", "number": "04", "name": "Tests & quality assurance" },
+    { "id": "delivery", "number": "05", "name": "Deployment & maintenance" }
+  ],
+  "items": [
+    {
+      "id": "tracker-intake",
+      "name": "Tracker intake",
+      "detail": "Connects Jira, GitHub, GitLab, Linear, Azure DevOps, Shortcut, ClickUp, or a local SQLite tracker for work intake.",
+      "stage": "planning",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "project-context",
+      "name": "Project context & search",
+      "detail": "Connects tracker issues, Notion, Figma, and Amplitude, with cross-source search and codebase indexing for agent context.",
+      "stage": "design",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "claude-code-agents",
+      "name": "Claude Code agents",
+      "detail": "Runs Claude Code in isolated containers and provides skills, agents, and live monitoring.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "lifecycle-skills",
+      "name": "Lifecycle skills",
+      "detail": "Guided workflows cover ideation, readiness, planning, execution, review, completion, and bug or security analysis.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "secure-agent-workspace",
+      "name": "Secure agent workspace",
+      "detail": "Devcontainers isolate execution; secret redaction, vault-resolved credentials, and an HTTPS proxy govern access.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "review-and-fixes",
+      "name": "Review & autonomous fixes",
+      "detail": "Includes agent review and security workflows, multi-agent bug finding, and optional end-to-end bug fixing.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "policies-and-audit",
+      "name": "Policy rules & audit trail",
+      "detail": "Declarative policies can block or confirm agent operations, with actions recorded in an audit trail.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "pipeline-board",
+      "name": "Pipeline board & PRs",
+      "detail": "A desktop workflow board triggers pipelines that build, review, and ship changes, including GitHub pull-request workflows.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    },
+    {
+      "id": "agent-activity",
+      "name": "Agent activity & costs",
+      "detail": "Tracks agent activity, token usage, pipeline state, and per-ticket cost and time.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/human"
+    }
+  ]
+}
