@@ -38,6 +38,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html styles.css *.js dist/
+          cp ping.mp3 dist/
           cp -R data dist/
 
       - name: Configure GitHub Pages
