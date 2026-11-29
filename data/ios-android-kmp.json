@@ -1,0 +1,310 @@
+{
+  "name": "iOS, Android & KMP",
+  "stages": [
+    { "id": "token-efficiency", "number": "01", "name": "Token Efficiency & Context Optimization" },
+    { "id": "architecture-workflows", "number": "02", "name": "Global Architecture & Workflows" },
+    { "id": "agent-memory", "number": "03", "name": "Agent Memory & Persistence" },
+    { "id": "kmp-testing", "number": "04", "name": "Kotlin Multiplatform & Shared Testing" },
+    { "id": "kmp-agent-skills", "number": "05", "name": "KMP Agent Skills & Rules" },
+    { "id": "android-testing", "number": "06", "name": "Android Automation & Testing" },
+    { "id": "ios-testing", "number": "07", "name": "iOS Automation & Testing" },
+    { "id": "ui-e2e-testing", "number": "08", "name": "Generic UI & Agent E2E Testing" }
+  ],
+  "items": [
+    {
+      "id": "headroom",
+      "name": "Headroom",
+      "detail": "Reversible, cache-aware proxy compression layer that automatically handles Serena setup.",
+      "stage": "token-efficiency",
+      "status": "adopt",
+      "url": "https://github.com/headroomlabs-ai/headroom"
+    },
+    {
+      "id": "serena",
+      "name": "Serena",
+      "detail": "Semantic code navigation and IDE-level symbol retrieval via MCP, installed and managed through Headroom instead of duplicative code-graph or token-saving tools.",
+      "stage": "token-efficiency",
+      "status": "adopt",
+      "url": "https://github.com/oraios/serena"
+    },
+    {
+      "id": "rtk",
+      "name": "RTK",
+      "detail": "Hook-based Rust tool for filtering and trimming heavy shell command output, including git, build tools, and tests, before it reaches agent context.",
+      "stage": "token-efficiency",
+      "status": "adopt",
+      "url": "https://github.com/rtk-ai/rtk"
+    },
+    {
+      "id": "caveman",
+      "name": "Caveman",
+      "detail": "Skill and proxy layer using concise output prompting in lite or full mode to reduce LLM response token costs.",
+      "stage": "token-efficiency",
+      "status": "trial",
+      "url": "https://github.com/JuliusBrussee/caveman"
+    },
+    {
+      "id": "matt-pocock-skills",
+      "name": "Matt Pottock Skills",
+      "detail": "Industry-standard repository defining open agent skill schema contracts.",
+      "stage": "architecture-workflows",
+      "status": "adopt",
+      "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "detail": "Model routing and proxy layer for routing requests across model providers.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://www.litellm.ai/"
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "detail": "Terminal-based coding agent to evaluate for KMP development workflows.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://pi.dev/"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "detail": "Open-source AI coding agent to evaluate for KMP development workflows.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://opencode.ai/"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "detail": "Agentic coding tool to evaluate for KMP development workflows.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
+    },
+    {
+      "id": "aidlc-workflows",
+      "name": "AWS AI-DLC workflows",
+      "detail": "Production-oriented enterprise lifecycle workflows for multi-step agent coding.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://github.com/awslabs/aidlc-workflows"
+    },
+    {
+      "id": "context-hub",
+      "name": "Context Hub",
+      "detail": "Context compression and context-window optimization utilities to assess.",
+      "stage": "architecture-workflows",
+      "status": "assess",
+      "url": "https://github.com/andrewyng/context-hub"
+    },
+    {
+      "id": "openviking",
+      "name": "OpenViking",
+      "detail": "Open-source agent memory engine and context manager to trial.",
+      "stage": "agent-memory",
+      "status": "trial",
+      "url": "https://github.com/volcengine/OpenViking"
+    },
+    {
+      "id": "memory-md",
+      "name": "MEMORY.md",
+      "detail": "Durable project memory file to hold until a shared, governed memory layer is in place.",
+      "stage": "agent-memory",
+      "status": "hold"
+    },
+    {
+      "id": "roborazzi",
+      "name": "Roborazzi",
+      "detail": "Fast JVM snapshot testing for Compose Multiplatform.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://github.com/takahirom/roborazzi"
+    },
+    {
+      "id": "compose-multiplatform-ui-testing",
+      "name": "Compose Multiplatform UI Testing",
+      "detail": "Official JetBrains cross-platform UI test framework using ComposeUiTest.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-test.html"
+    },
+    {
+      "id": "turbine",
+      "name": "Turbine",
+      "detail": "De facto standard library for testing Kotlin Coroutines Flow streams.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://github.com/cashapp/turbine"
+    },
+    {
+      "id": "kotlin-test",
+      "name": "Kotlin Standard Test Library",
+      "detail": "Core assertion library for multiplatform code.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://kotlinlang.org/api/latest/kotlin.test/"
+    },
+    {
+      "id": "kotlinx-coroutines-test",
+      "name": "kotlinx.coroutines-test",
+      "detail": "Standard execution control for virtual time and coroutine dispatcher testing.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://github.com/Kotlin/kotlinx.coroutines/tree/master/kotlinx-coroutines-test"
+    },
+    {
+      "id": "ktor-mock-engine",
+      "name": "Ktor MockEngine",
+      "detail": "Standard HTTP network layer isolation for KMP apps.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://ktor.io/docs/client-testing.html"
+    },
+    {
+      "id": "koin-test",
+      "name": "Koin Test",
+      "detail": "Dependency injection verification toolset.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://insert-koin.io/docs/reference/koin-test/testing/"
+    },
+    {
+      "id": "sqldelight-in-memory-test-driver",
+      "name": "SQLDelight In-Memory Test Driver",
+      "detail": "Fast local database testing without platform emulator overhead.",
+      "stage": "kmp-testing",
+      "status": "adopt",
+      "url": "https://www.google.com/search?q=https://cashapp.github.io/sqldelight/2.0.2/common/testing/"
+    },
+    {
+      "id": "kmp-agent-skills",
+      "name": "KMP Agent Skills",
+      "detail": "Comprehensive KMP-tailored agent skill set to trial.",
+      "stage": "kmp-agent-skills",
+      "status": "trial",
+      "url": "https://github.com/ronjunevaldoz/kmp-agent-skills"
+    },
+    {
+      "id": "jetbrains-skills",
+      "name": "JetBrains Skills",
+      "detail": "Official JetBrains skills repository for IDE and Kotlin tooling.",
+      "stage": "kmp-agent-skills",
+      "status": "adopt",
+      "url": "https://github.com/JetBrains/skills"
+    },
+    {
+      "id": "kmp-skills-by-filip",
+      "name": "KMP Skills by Filip",
+      "detail": "Production rules for KMP architecture and anti-pattern prevention.",
+      "stage": "kmp-agent-skills",
+      "status": "trial",
+      "url": "https://github.com/filippkowalski/kmp-skills-by-filip"
+    },
+    {
+      "id": "iammohdzaki-kmp-skills",
+      "name": "KMP Skills",
+      "detail": "Emerging community rules for multiplatform workflow patterns to assess.",
+      "stage": "kmp-agent-skills",
+      "status": "assess",
+      "url": "https://github.com/iammohdzaki/kmp-skills"
+    },
+    {
+      "id": "compose-test-rule-robolectric",
+      "name": "ComposeTestRule via Robolectric",
+      "detail": "Headless, fast, deterministic Compose UI testing on host machines.",
+      "stage": "android-testing",
+      "status": "adopt",
+      "url": "https://www.google.com/search?q=https://developer.android.com/develop/ui/compose/testing%23robolectric"
+    },
+    {
+      "id": "android-skills",
+      "name": "Android Skills",
+      "detail": "Official Google Android agent skills.",
+      "stage": "android-testing",
+      "status": "adopt",
+      "url": "https://github.com/android/skills"
+    },
+    {
+      "id": "android-adb-skill",
+      "name": "Android ADB Skill",
+      "detail": "Lightweight ADB automation skill designed for agents.",
+      "stage": "android-testing",
+      "status": "adopt",
+      "url": "https://github.com/amit-nayar/android-adb-skill"
+    },
+    {
+      "id": "android-adb",
+      "name": "Android Debug Bridge",
+      "detail": "Fundamental command-line interface for Android device control.",
+      "stage": "android-testing",
+      "status": "adopt",
+      "url": "https://developer.android.com/tools/adb"
+    },
+    {
+      "id": "compose-screenshot-testing",
+      "name": "Compose Screenshot Testing",
+      "detail": "Official native screenshot testing runner integrated with Android Gradle Plugin.",
+      "stage": "android-testing",
+      "status": "trial",
+      "url": "https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites?hl=de"
+    },
+    {
+      "id": "xcode-agent-access",
+      "name": "Xcode External Agent Access",
+      "detail": "Official Apple Xcode CLI integration surface, including xcrun agent skills.",
+      "stage": "ios-testing",
+      "status": "adopt",
+      "url": "https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode"
+    },
+    {
+      "id": "swift-snapshot-testing",
+      "name": "Swift Snapshot Testing",
+      "detail": "Snapshot testing framework for SwiftUI and native UIKit screens.",
+      "stage": "ios-testing",
+      "status": "adopt",
+      "url": "https://github.com/pointfreeco/swift-snapshot-testing"
+    },
+    {
+      "id": "ios-simulator-skill",
+      "name": "iOS Simulator Skill",
+      "detail": "Agent skill wrapper around simctl.",
+      "stage": "ios-testing",
+      "status": "adopt",
+      "url": "https://github.com/conorluddy/ios-simulator-skill"
+    },
+    {
+      "id": "xcuitest",
+      "name": "XCUITest / XCUIAutomation",
+      "detail": "Native UI test framework to assess, considering its maintenance overhead for LLM agents compared with CLI tools.",
+      "stage": "ios-testing",
+      "status": "assess",
+      "url": "https://developer.apple.com/documentation/xcuiautomation"
+    },
+    {
+      "id": "idb",
+      "name": "idb",
+      "detail": "On hold due to a slower maintenance cycle; prefer native Xcode agent tooling such as simctl and xcrun.",
+      "stage": "ios-testing",
+      "status": "hold",
+      "url": "https://github.com/meta/idb"
+    },
+    {
+      "id": "maestro",
+      "name": "Maestro",
+      "detail": "Cross-platform, deterministic mobile end-to-end UI automation.",
+      "stage": "ui-e2e-testing",
+      "status": "adopt",
+      "url": "https://maestro.dev/"
+    },
+    {
+      "id": "midscene",
+      "name": "Midscene.js",
+      "detail": "Black-box visual AI driver for intent-based UI assertions.",
+      "stage": "ui-e2e-testing",
+      "status": "trial",
+      "url": "https://www.midscenejs.com/"
+    }
+  ]
+}

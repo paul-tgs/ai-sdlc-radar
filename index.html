@@ -13,33 +13,36 @@
       <section class="diagram-shell" aria-label="AI-native SDLC Radar">
         <header class="page-header">
           <div class="page-header-topline">
-            <div class="eyebrow">A living engineering system</div>
-            <div class="data-source-control">
-              <label class="data-source-selector" for="data-source">
-                <span>Data source</span>
-                <select id="data-source" name="data-source">
-                  <option value="demo">demo</option>
-                  <option value="human">human</option>
-                  <option value="claude-playbook">Claude playbook</option>
-                </select>
-              </label>
-              <div
-                id="source-urls"
-                class="source-urls"
-                role="group"
-                aria-label="URLs from selected data source"
-                aria-live="polite"
-              ></div>
-            </div>
+            <h1>AI-native <span>SDLC</span> Radar</h1>
+            <p class="intro">Explore the capabilities and stack choices across the AI-enabled software development lifecycle.</p>
           </div>
-          <h1>AI-native <span>SDLC</span> Radar</h1>
-          <p class="intro">Explore the capabilities and stack choices across the AI-enabled software development lifecycle.</p>
         </header>
         <div id="diagram" class="diagram" aria-live="polite"></div>
       </section>
-
-      <footer>
-        <span>Five lifecycle quadrants · four status rings</span>
+      <div class="data-source-control">
+        <select id="data-source" class="data-source-selector" name="data-source" aria-label="Data source">
+          <option value="demo">demo</option>
+          <option value="human">human</option>
+          <option value="claude-playbook">Claude playbook</option>
+          <option value="ios-android-kmp">iOS, Android &amp; KMP</option>
+        </select>
+        <a
+          id="source-url"
+          class="source-url"
+          aria-label="Open selected data source"
+          title="Open selected data source"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 3h7v7m0-7L10 14"></path>
+            <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path>
+          </svg>
+        </a>
+      </div>
+      <footer class="copyright">
+        <a href="https://www.linkedin.com/in/paul-hackenberger/" target="_blank" rel="noopener noreferrer">&#169; Paul Hackenberger 2026</a>
       </footer>
     </main>
   </body>

@@ -1,14 +1,79 @@
 // @vitest-environment jsdom
 
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import demoRoadmap from "../data/ai-sdlc.json";
+import kmpRoadmap from "../data/ios-android-kmp.json";
 import { createRadarSvg } from "../radar-svg.js";
-import { SECTOR_COLORS } from "../radar-constants.js";
+import {
+  INITIAL_VIEW_BOX,
+  MIN_VIEW_BOX_SIZE,
+  SECTOR_GRADIENTS,
+  STAGE_MARKER_COLORS,
+} from "../radar-constants.js";
 import { attachZoomControls } from "../zoom-controls.js";
 
 describe("createRadarSvg", () => {
+  afterEach(() => {
+    delete window.Audio;
+  });
+
+  it("plays ping.mp3 when the radar sweep restarts", () => {
+    const audio = {
+      paused: true,
+      ended: false,
+      loop: false,
+      playbackRate: 1,
+      currentTime: 0,
+      play: vi.fn(() => {
+        audio.paused = false;
+        return Promise.resolve();
+      }),
+      pause: vi.fn(() => {
+        audio.paused = true;
+      }),
+    };
+    window.Audio = vi.fn(function () {
+      return audio;
+    });
+
+    const { svg } = createRadarSvg(demoRoadmap, vi.fn(), vi.fn());
+    svg.querySelector(".radar-sweep-trigger").dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    );
+
+    expect(window.Audio).toHaveBeenCalledOnce();
+    expect(window.Audio.mock.calls[0][0]).toMatch(/\/ping\.mp3$/);
+    expect(audio.play).toHaveBeenCalledOnce();
+    expect(audio.loop).toBe(false);
+    expect(audio.playbackRate).toBe(1.11);
+
+    const animationEnd = new Event("animationend");
+    Object.defineProperty(animationEnd, "animationName", { value: "radar-turn" });
+    svg.querySelector(".radar-sweep").dispatchEvent(animationEnd);
+
+    expect(audio.pause).toHaveBeenCalledOnce();
+    expect(audio.loop).toBe(false);
+    expect(audio.currentTime).toBe(0);
+  });
+
+  it("uses most of the SVG view box for the radar circle", () => {
+    const { svg } = createRadarSvg(demoRoadmap, vi.fn(), vi.fn());
+    const viewBoxSize = Number(svg.getAttribute("viewBox").split(" ")[2]);
+    const circleDiameter =
+      Number(svg.querySelector(".radar-background").getAttribute("r")) * 2;
+
+    expect(circleDiameter / viewBoxSize).toBeGreaterThanOrEqual(0.89);
+  });
+
   it("renders a sector for every stage and status, plus every roadmap item", () => {
-    const { svg, layoutPointLabels } = createRadarSvg(demoRoadmap, vi.fn(), vi.fn());
+    const showItemCard = vi.fn();
+    const hideItemCard = vi.fn();
+    const { svg, layoutPointLabels } = createRadarSvg(
+      demoRoadmap,
+      showItemCard,
+      hideItemCard,
+    );
+    expect(svg.classList.contains("is-scanning")).toBe(true);
 
     expect(svg.querySelectorAll(".radar-sector")).toHaveLength(
       demoRoadmap.stages.length * 4,
@@ -17,15 +82,81 @@ describe("createRadarSvg", () => {
       demoRoadmap.stages.length,
     );
     expect(svg.querySelectorAll(".radar-point")).toHaveLength(demoRoadmap.items.length);
+    expect(svg.querySelectorAll(".radar-point-marker")).toHaveLength(
+      demoRoadmap.items.length,
+    );
+    expect(svg.querySelectorAll(".radar-point-hit-area")).toHaveLength(
+      demoRoadmap.items.length,
+    );
+    expect(svg.querySelectorAll(".radar-zone-label")).toHaveLength(4);
+    expect(svg.querySelectorAll(".radar-zone-label rect")).toHaveLength(0);
+    expect(svg.querySelector(".radar-zone-label-text").textContent).toBe("ADOPT");
+    expect(
+      svg.querySelector('.radar-zone-label[data-status="adopt"]').hasAttribute(
+        "transform",
+      ),
+    ).toBe(true);
+    expect(svg.querySelectorAll(".radar-point-index")).toHaveLength(
+      demoRoadmap.items.length,
+    );
+    const firstPoint = svg.querySelector(".radar-point");
+    expect(firstPoint.classList.contains("is-scanning")).toBe(true);
+    expect(firstPoint.style.getPropertyValue("--reveal-delay")).not.toBe("");
+    firstPoint.dispatchEvent(new Event("pointerenter"));
+    firstPoint.dispatchEvent(new Event("pointerleave"));
+    expect(showItemCard).toHaveBeenCalledOnce();
+    expect(hideItemCard).toHaveBeenCalledOnce();
+    expect(svg.querySelectorAll("radialGradient[id^='radar-sector-gradient-']")).toHaveLength(
+      demoRoadmap.stages.length,
+    );
     expect(
       svg.querySelector('.radar-sector[data-stage-index="0"]').getAttribute("fill"),
-    ).toBe(SECTOR_COLORS[0]);
+    ).toBe("url(#radar-sector-gradient-0)");
+    expect(
+      svg.querySelector("#radar-sector-gradient-0 stop:last-child").getAttribute("stop-color"),
+    ).toBe(SECTOR_GRADIENTS[0][1]);
+    const beam = svg.querySelector(".radar-sweep-beam");
+    expect(beam.getAttribute("x1")).toBe("538");
+    expect(beam.getAttribute("y1")).toBe("500");
+    expect(beam.getAttribute("x2")).toBe("940");
+    expect(beam.getAttribute("y2")).toBe("500");
+    expect(svg.querySelector(".radar-sweep.is-scanning")).not.toBeNull();
+    const sweep = svg.querySelector(".radar-sweep");
+    const restartSweep = vi.spyOn(sweep, "getBoundingClientRect");
+    svg.querySelector(".radar-sweep-trigger").dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    );
+    expect(restartSweep).toHaveBeenCalledOnce();
+    expect(firstPoint.classList.contains("is-scanning")).toBe(true);
+    expect(firstPoint.classList.contains("is-revealed")).toBe(false);
     expect(() => layoutPointLabels()).not.toThrow();
+  });
+
+  it("uses the configured section color for item markers", () => {
+    const { svg } = createRadarSvg(kmpRoadmap, vi.fn(), vi.fn());
+
+    const marker = svg.querySelector(
+      '.radar-point[data-stage-index="0"] .radar-point-marker',
+    );
+    expect(marker.getAttribute("fill")).toBe(
+      STAGE_MARKER_COLORS["token-efficiency"],
+    );
+    expect(marker.hasAttribute("stroke")).toBe(false);
+    expect(marker.getAttribute("r")).toBe("6");
+    expect(svg.querySelector(".radar-point-index").getAttribute("stroke")).toBe(
+      "#102311",
+    );
+    expect(
+      svg.querySelector(".radar-sweep").style.getPropertyValue("--sweep-start-angle"),
+    ).toBe("-72deg");
+    expect(
+      svg.querySelector(".radar-point").style.getPropertyValue("--reveal-delay"),
+    ).not.toBe("");
   });
 });
 
 describe("attachZoomControls", () => {
-  it("zooms the view box in response to the mouse wheel", () => {
+  function createSvg(onViewChange = vi.fn()) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.getBoundingClientRect = () => ({
       left: 0,
@@ -38,8 +169,33 @@ describe("attachZoomControls", () => {
       y: 0,
       toJSON: () => ({}),
     });
-    const onViewChange = vi.fn();
+    svg.setPointerCapture = vi.fn();
+    const pendingFrames = new Map();
+    const animationWindow = svg.ownerDocument.defaultView;
+    let nextFrameId = 0;
+    animationWindow.requestAnimationFrame = vi.fn((callback) => {
+      const frameId = ++nextFrameId;
+      pendingFrames.set(frameId, callback);
+      return frameId;
+    });
+    animationWindow.cancelAnimationFrame = vi.fn((frameId) =>
+      pendingFrames.delete(frameId),
+    );
     attachZoomControls(svg, onViewChange);
+    return {
+      svg,
+      runFrame(timestamp) {
+        const [frameId, callback] = pendingFrames.entries().next().value ?? [];
+        if (!callback) throw new Error("No animation frame is pending");
+        pendingFrames.delete(frameId);
+        callback(timestamp);
+      },
+    };
+  }
+
+  it("zooms the view box in response to the mouse wheel", () => {
+    const onViewChange = vi.fn();
+    const { svg } = createSvg(onViewChange);
 
     svg.dispatchEvent(
       new WheelEvent("wheel", {
@@ -50,7 +206,114 @@ describe("attachZoomControls", () => {
       }),
     );
 
-    expect(Number(svg.getAttribute("viewBox").split(" ")[2])).toBeLessThan(1120);
+    expect(Number(svg.getAttribute("viewBox").split(" ")[2])).toBeCloseTo(
+      INITIAL_VIEW_BOX.size / Math.exp(0.1),
+    );
     expect(onViewChange).toHaveBeenCalledOnce();
+  });
+
+  it("responds more quickly to small trackpad wheel deltas", () => {
+    const { svg } = createSvg();
+
+    svg.dispatchEvent(
+      new WheelEvent("wheel", {
+        deltaY: -10,
+        clientX: 50,
+        clientY: 50,
+        cancelable: true,
+      }),
+    );
+
+    expect(Number(svg.getAttribute("viewBox").split(" ")[2])).toBeCloseTo(
+      INITIAL_VIEW_BOX.size / Math.exp(0.0235),
+    );
+  });
+
+  it("zooms to the maximum around the pointer on double click, then returns to full view", () => {
+    const { svg, runFrame } = createSvg();
+    const event = new MouseEvent("dblclick", {
+      bubbles: true,
+      cancelable: true,
+      clientX: 25,
+      clientY: 40,
+    });
+
+    const animationStart = svg.ownerDocument.defaultView.performance.now();
+    svg.dispatchEvent(event);
+    expect(svg.hasAttribute("viewBox")).toBe(false);
+    runFrame(animationStart + 160);
+    const midpointSize = Number(svg.getAttribute("viewBox").split(" ")[2]);
+    expect(midpointSize).toBeGreaterThan(MIN_VIEW_BOX_SIZE);
+    expect(midpointSize).toBeLessThan(INITIAL_VIEW_BOX.size);
+    runFrame(animationStart + 400);
+
+    const [x, y, size] = svg
+      .getAttribute("viewBox")
+      .split(" ")
+      .map(Number);
+    expect(size).toBe(MIN_VIEW_BOX_SIZE);
+    expect(x).toBeCloseTo(
+      INITIAL_VIEW_BOX.x + INITIAL_VIEW_BOX.size * 0.25 -
+        (MIN_VIEW_BOX_SIZE * 0.25),
+    );
+    expect(y).toBeCloseTo(
+      INITIAL_VIEW_BOX.y + INITIAL_VIEW_BOX.size * 0.4 -
+        (MIN_VIEW_BOX_SIZE * 0.4),
+    );
+    expect(event.defaultPrevented).toBe(true);
+
+    const zoomOutEvent = new MouseEvent("dblclick", {
+      bubbles: true,
+      cancelable: true,
+      clientX: 25,
+      clientY: 40,
+    });
+    const zoomOutStart = svg.ownerDocument.defaultView.performance.now();
+    svg.dispatchEvent(zoomOutEvent);
+    runFrame(zoomOutStart + 400);
+
+    expect(svg.getAttribute("viewBox")).toBe(
+      `${INITIAL_VIEW_BOX.x} ${INITIAL_VIEW_BOX.y} ${INITIAL_VIEW_BOX.size} ${INITIAL_VIEW_BOX.size}`,
+    );
+  });
+
+  it("toggles between maximum zoom and full view on double taps", () => {
+    const { svg, runFrame } = createSvg();
+    const tap = (pointerId) => {
+      const pointerDown = new Event("pointerdown", { cancelable: true });
+      Object.assign(pointerDown, {
+        pointerId,
+        pointerType: "touch",
+        clientX: 25,
+        clientY: 40,
+      });
+      svg.dispatchEvent(pointerDown);
+
+      const pointerUp = new Event("pointerup", { cancelable: true });
+      Object.assign(pointerUp, {
+        pointerId,
+        pointerType: "touch",
+        clientX: 25,
+        clientY: 40,
+      });
+      svg.dispatchEvent(pointerUp);
+    };
+
+    tap(1);
+    expect(svg.hasAttribute("viewBox")).toBe(false);
+    const animationStart = svg.ownerDocument.defaultView.performance.now();
+    tap(2);
+    runFrame(animationStart + 400);
+
+    expect(Number(svg.getAttribute("viewBox").split(" ")[2])).toBe(MIN_VIEW_BOX_SIZE);
+
+    tap(3);
+    tap(4);
+    const zoomOutStart = svg.ownerDocument.defaultView.performance.now();
+    runFrame(zoomOutStart + 400);
+
+    expect(svg.getAttribute("viewBox")).toBe(
+      `${INITIAL_VIEW_BOX.x} ${INITIAL_VIEW_BOX.y} ${INITIAL_VIEW_BOX.size} ${INITIAL_VIEW_BOX.size}`,
+    );
   });
 });

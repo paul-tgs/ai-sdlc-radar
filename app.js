@@ -4,23 +4,23 @@ import { renderRoadmap } from "./radar-view.js";
 
 const diagram = document.querySelector("#diagram");
 const dataSource = document.querySelector("#data-source");
-const sourceUrls = document.querySelector("#source-urls");
+const sourceUrl = document.querySelector("#source-url");
 
 function renderSourceUrl(url) {
-  sourceUrls.replaceChildren();
-  if (!url) return;
-  const link = createElement("a", "source-url", url);
-  link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  sourceUrls.append(link);
+  if (!url) {
+    sourceUrl.hidden = true;
+    sourceUrl.removeAttribute("href");
+    return;
+  }
+  sourceUrl.href = url;
+  sourceUrl.hidden = false;
 }
 
 let roadmapLoadSequence = 0;
 
 async function loadRoadmap(source) {
   const loadSequence = ++roadmapLoadSequence;
-  sourceUrls.replaceChildren();
+  renderSourceUrl(null);
   try {
     const sourceConfig = ROADMAP_SOURCES[source];
     renderSourceUrl(sourceConfig.url);
@@ -32,7 +32,7 @@ async function loadRoadmap(source) {
   } catch (error) {
     if (loadSequence !== roadmapLoadSequence) return;
     console.error(error);
-    sourceUrls.replaceChildren();
+    renderSourceUrl(null);
     diagram.replaceChildren(
       createElement(
         "p",

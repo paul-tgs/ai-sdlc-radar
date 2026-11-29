@@ -15,7 +15,7 @@ describe("app startup", () => {
         <option value="human">human</option>
         <option value="claude-playbook">Claude playbook</option>
       </select>
-      <div id="source-urls"></div>
+      <a id="source-url" class="source-url" hidden></a>
       <div id="diagram"></div>
     `;
     window.history.replaceState(null, "", "/#human");
@@ -39,8 +39,9 @@ describe("app startup", () => {
     expect(document.querySelectorAll(".radar-point")).toHaveLength(
       demoRoadmap.items.length,
     );
-    expect(document.querySelector(".source-url").textContent).toBe(
-      "https://github.com/gethuman-sh/human",
-    );
+    const sourceLink = document.querySelector(".source-url");
+    expect(sourceLink.href).toBe("https://github.com/gethuman-sh/human");
+    expect(sourceLink.hidden).toBe(false);
+    expect(sourceLink.textContent).toBe("");
   });
 });

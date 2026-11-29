@@ -3,7 +3,8 @@
 A static, JSON-driven lifecycle diagram. Use the data-source dropdown to switch
 between the `demo` roadmap, `human` (a lifecycle map of the
 [Human AI dev rig](https://github.com/gethuman-sh/human)), and the
-[Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
+[Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook),
+and the `ios-android-kmp` tool and testing recommendations.
 
 ## Run locally
 
@@ -37,8 +38,11 @@ npm test
 
 - Each source has a JSON file in `data/` and uses the same roadmap schema.
   Edit `data/ai-sdlc.json` to describe your own setup.
-- Share or bookmark a source with `#demo`, `#human`, or `#claude-playbook`; the
-  dropdown and browser back/forward navigation stay in sync with the URL.
+- `data.schema.json` defines the JSON Schema; the tests validate every
+  shipped dataset against it, and the app validates loaded data before rendering.
+- Share or bookmark a source with `#demo`, `#human`, `#claude-playbook`, or
+  `#ios-android-kmp`; the dropdown and browser back/forward navigation stay in
+  sync with the URL.
 - `stages` defines the lifecycle quadrants; each has a display name.
 - Each `items` entry belongs to a stage and uses one radar status:
   `adopt`, `trial`, `assess`, or `hold`.

@@ -10,6 +10,10 @@ export const ROADMAP_SOURCES = {
     path: "./data/claude-playbook.json",
     url: "https://claude.com/de/resources/articles/the-ai-native-sdlc-playbook",
   },
+  "ios-android-kmp": {
+    path: "./data/ios-android-kmp.json",
+    url: null,
+  },
 };
 
 export function resolveRoadmapSource(requestedSource) {
@@ -38,7 +42,17 @@ export function validateRoadmap(data) {
 
   const stageIds = new Set();
   for (const stage of data.stages) {
-    if (!stage || !stage.id || !stage.name || stageIds.has(stage.id)) {
+    if (
+      !stage ||
+      Object.keys(stage).some((key) => !["id", "number", "name"].includes(key)) ||
+      typeof stage.id !== "string" ||
+      !stage.id ||
+      typeof stage.number !== "string" ||
+      !stage.number ||
+      typeof stage.name !== "string" ||
+      !stage.name ||
+      stageIds.has(stage.id)
+    ) {
       throw new Error("Each stage must have a unique id and name.");
     }
     stageIds.add(stage.id);
@@ -48,9 +62,16 @@ export function validateRoadmap(data) {
   for (const item of data.items) {
     if (
       !item ||
+      Object.keys(item).some(
+        (key) => !["id", "name", "detail", "stage", "status", "url"].includes(key),
+      ) ||
+      typeof item.id !== "string" ||
       !item.id ||
+      typeof item.name !== "string" ||
       !item.name ||
+      typeof item.detail !== "string" ||
       !item.detail ||
+      typeof item.stage !== "string" ||
       !stageIds.has(item.stage) ||
       itemIds.has(item.id) ||
       !STATUSES.includes(item.status) ||
@@ -59,6 +80,14 @@ export function validateRoadmap(data) {
       throw new Error(`Invalid roadmap item: ${item?.id || "(missing id)"}.`);
     }
     itemIds.add(item.id);
+  }
+
+  if (
+    typeof data.name !== "string" ||
+    !data.name ||
+    Object.keys(data).some((key) => !["name", "stages", "items"].includes(key))
+  ) {
+    throw new Error("Roadmap JSON must include a name and only supported properties.");
   }
 
   return data;

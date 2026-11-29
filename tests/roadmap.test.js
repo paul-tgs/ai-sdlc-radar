@@ -1,16 +1,22 @@
 import { describe, expect, it } from "vitest";
+import Ajv from "ajv";
 import demoRoadmap from "../data/ai-sdlc.json";
 import claudeRoadmap from "../data/claude-playbook.json";
 import humanRoadmap from "../data/human.json";
+import kmpRoadmap from "../data/ios-android-kmp.json";
+import roadmapSchema from "../data.schema.json";
 import {
   ROADMAP_SOURCES,
   resolveRoadmapSource,
   validateRoadmap,
 } from "../roadmap.js";
 
+const validateRoadmapSchema = new Ajv().compile(roadmapSchema);
+
 function validRoadmap() {
   return {
-    stages: [{ id: "build", name: "Build" }],
+    name: "test",
+    stages: [{ id: "build", number: "01", name: "Build" }],
     items: [
       {
         id: "tooling",
@@ -31,13 +37,33 @@ describe("validateRoadmap", () => {
   });
 
   it("validates all shipped roadmap data", () => {
-    expect(() => validateRoadmap(demoRoadmap)).not.toThrow();
-    expect(() => validateRoadmap(humanRoadmap)).not.toThrow();
-    expect(() => validateRoadmap(claudeRoadmap)).not.toThrow();
+    for (const roadmap of [demoRoadmap, humanRoadmap, claudeRoadmap, kmpRoadmap]) {
+      expect(() => validateRoadmap(roadmap)).not.toThrow();
+      expect(
+        validateRoadmapSchema(roadmap),
+        JSON.stringify(validateRoadmapSchema.errors),
+      ).toBe(true);
+    }
+    expect(kmpRoadmap.items).toHaveLength(37);
+    expect(kmpRoadmap.items).toContainEqual(
+      expect.objectContaining({
+        id: "matt-pocock-skills",
+        name: "Matt Pottock Skills",
+        status: "adopt",
+      }),
+    );
+    expect(kmpRoadmap.items).toContainEqual(
+      expect.objectContaining({
+        id: "memory-md",
+        name: "MEMORY.md",
+        stage: "agent-memory",
+        status: "hold",
+      }),
+    );
   });
 
   it("requires stages and items arrays", () => {
-    expect(() => validateRoadmap({ stages: [], items: {} })).toThrow(
+    expect(() => validateRoadmap({ name: "invalid", stages: [], items: {} })).toThrow(
       "Roadmap JSON must include stages and items arrays.",
     );
     expect(() => validateRoadmap(null)).toThrow(
@@ -47,7 +73,7 @@ describe("validateRoadmap", () => {
 
   it("rejects duplicate or incomplete stage definitions", () => {
     const roadmap = validRoadmap();
-    roadmap.stages.push({ id: "build", name: "Another build stage" });
+    roadmap.stages.push({ id: "build", number: "02", name: "Another build stage" });
 
     expect(() => validateRoadmap(roadmap)).toThrow(
       "Each stage must have a unique id and name.",
@@ -55,6 +81,24 @@ describe("validateRoadmap", () => {
     expect(() => validateRoadmap({ stages: [null], items: [] })).toThrow(
       "Each stage must have a unique id and name.",
     );
+  });
+
+  it("rejects roadmap data that violates the schema", () => {
+    const roadmap = validRoadmap();
+    roadmap.unexpected = true;
+
+    expect(validateRoadmapSchema(roadmap)).toBe(false);
+    expect(() => validateRoadmap(roadmap)).toThrow(
+      "Roadmap JSON must include a name and only supported properties.",
+    );
+  });
+
+  it("rejects schema items with missing required fields", () => {
+    const roadmap = validRoadmap();
+    delete roadmap.items[0].detail;
+
+    expect(validateRoadmapSchema(roadmap)).toBe(false);
+    expect(() => validateRoadmap(roadmap)).toThrow("Invalid roadmap item:");
   });
 
   it.each([
@@ -85,11 +129,15 @@ describe("resolveRoadmapSource", () => {
   it("resolves source names case-insensitively", () => {
     expect(resolveRoadmapSource("HUMAN")).toBe("human");
     expect(resolveRoadmapSource("Claude-Playbook")).toBe("claude-playbook");
+    expect(resolveRoadmapSource("IOS-ANDROID-KMP")).toBe("ios-android-kmp");
   });
 
   it("falls back to the demo source for unknown hashes", () => {
     expect(resolveRoadmapSource("unknown")).toBe("demo");
     expect(resolveRoadmapSource("")).toBe("demo");
     expect(ROADMAP_SOURCES.demo.path).toBe("./data/ai-sdlc.json");
+    expect(ROADMAP_SOURCES["ios-android-kmp"].path).toBe(
+      "./data/ios-android-kmp.json",
+    );
   });
 });
