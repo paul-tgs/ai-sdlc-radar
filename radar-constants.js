@@ -7,7 +7,7 @@ export const RADAR_SWEEP_DURATION_MS = 3200;
 export const SWEEP_ANCHOR_STAGE_ID = "architecture-workflows";
 export const LONG_LABEL_STAGE_CLEARANCE_DEGREES = 16;
 export const INITIAL_VIEW_BOX = { x: 10, y: 10, size: 980 };
-export const MIN_VIEW_BOX_SIZE = 280;
+export const MIN_VIEW_BOX_SIZE = 140;
 export const SECTOR_GRADIENTS = [
   ["#102715", "#24512a"],
   ["#10271a", "#214d31"],
