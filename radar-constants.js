@@ -1,6 +1,7 @@
 export const RING_RADII = [160, 250, 340, 440];
 export const OUTER_RING_RADIUS = 440;
 export const OUTER_LABEL_RADIUS = OUTER_RING_RADIUS + 15;
+export const LOWER_STAGE_LABEL_INSET = 4;
 export const FIRST_STAGE_START = -162;
 export const RADAR_CORE_RADIUS = 38;
 export const RADAR_SWEEP_DURATION_MS = 3200;

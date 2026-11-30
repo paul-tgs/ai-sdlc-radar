@@ -3,6 +3,7 @@ import {
   FALLBACK_MARKER_COLORS,
   FIRST_STAGE_START,
   INITIAL_VIEW_BOX,
+  LOWER_STAGE_LABEL_INSET,
   LONG_LABEL_STAGE_CLEARANCE_DEGREES,
   OUTER_LABEL_RADIUS,
   OUTER_RING_RADIUS,
@@ -206,13 +207,19 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
     definitions.append(
       createSvgElement("path", {
         id: pathId,
-        d: arcPath(OUTER_LABEL_RADIUS, pathStart, pathEnd, lowerHalf ? 0 : 1),
+        d: arcPath(
+          OUTER_LABEL_RADIUS - (lowerHalf ? LOWER_STAGE_LABEL_INSET : 0),
+          pathStart,
+          pathEnd,
+          lowerHalf ? 0 : 1,
+        ),
       }),
     );
     const label = createSvgElement("text", {
       class: "radar-stage-label",
       "data-stage-index": index,
       "text-anchor": "middle",
+      "dominant-baseline": "central",
       "aria-label": stage.name,
     });
     label.append(

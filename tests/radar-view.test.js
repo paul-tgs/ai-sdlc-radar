@@ -6,6 +6,7 @@ import kmpRoadmap from "../data/ios-android-kmp.json";
 import { createRadarSvg } from "../radar-svg.js";
 import {
   INITIAL_VIEW_BOX,
+  LOWER_STAGE_LABEL_INSET,
   MIN_VIEW_BOX_SIZE,
   SECTOR_GRADIENTS,
   STAGE_MARKER_COLORS,
@@ -81,6 +82,21 @@ describe("createRadarSvg", () => {
     expect(svg.querySelectorAll(".radar-stage-label")).toHaveLength(
       demoRoadmap.stages.length,
     );
+    expect(
+      [...svg.querySelectorAll(".radar-stage-label")].every(
+        (label) => label.getAttribute("dominant-baseline") === "central",
+      ),
+    ).toBe(true);
+    const getStageLabelPathRadius = (index) =>
+      Number(
+        svg
+          .querySelector(`#radar-stage-path-${index}`)
+          .getAttribute("d")
+          .match(/A ([\d.]+) \1 0/)?.[1],
+      );
+    expect(
+      getStageLabelPathRadius(0) - getStageLabelPathRadius(4),
+    ).toBe(LOWER_STAGE_LABEL_INSET);
     expect(svg.querySelectorAll(".radar-point")).toHaveLength(demoRoadmap.items.length);
     expect(svg.querySelectorAll(".radar-point-marker")).toHaveLength(
       demoRoadmap.items.length,
