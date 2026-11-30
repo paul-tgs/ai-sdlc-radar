@@ -16,7 +16,7 @@ import {
   SWEEP_ANCHOR_STAGE_ID,
 } from "./radar-constants.js";
 import { STATUSES } from "./roadmap.js";
-import { playSonarPing } from "./radar-sound.js";
+import { playSonarPing, preloadSonarPing } from "./radar-sound.js";
 
 function polarPoint(radius, angleDegrees) {
   const angle = (angleDegrees * Math.PI) / 180;
@@ -117,6 +117,7 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
     role: "img",
     "aria-label": `AI-native SDLC radar with ${data.stages.length} stage quadrants.`,
   });
+  preloadSonarPing(svg.ownerDocument?.defaultView);
   const definitions = createSvgElement("defs");
   svg.append(definitions);
   const grid = createSvgElement("pattern", {

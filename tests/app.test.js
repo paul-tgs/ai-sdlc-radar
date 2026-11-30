@@ -27,6 +27,13 @@ describe("app startup", () => {
       ok: true,
       json: () => Promise.resolve(demoRoadmap),
     });
+    const audio = { load: vi.fn() };
+    vi.stubGlobal(
+      "Audio",
+      vi.fn(function MockAudio() {
+        return audio;
+      }),
+    );
     vi.stubGlobal("fetch", fetchMock);
 
     await import("../app.js");
@@ -39,6 +46,8 @@ describe("app startup", () => {
     expect(document.querySelectorAll(".radar-point")).toHaveLength(
       demoRoadmap.items.length,
     );
+    expect(audio.preload).toBe("auto");
+    expect(audio.load).toHaveBeenCalledOnce();
     const sourceLink = document.querySelector(".source-url");
     expect(sourceLink.href).toBe("https://github.com/gethuman-sh/human");
     expect(sourceLink.hidden).toBe(false);

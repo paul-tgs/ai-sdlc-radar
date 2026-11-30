@@ -25,6 +25,8 @@ describe("createRadarSvg", () => {
       loop: false,
       playbackRate: 1,
       currentTime: 0,
+      preload: "none",
+      load: vi.fn(),
       play: vi.fn(() => {
         audio.paused = false;
         return Promise.resolve();
@@ -38,12 +40,15 @@ describe("createRadarSvg", () => {
     });
 
     const { svg } = createRadarSvg(demoRoadmap, vi.fn(), vi.fn());
+    expect(audio.preload).toBe("auto");
+    expect(audio.load).toHaveBeenCalledOnce();
     svg.querySelector(".radar-sweep-trigger").dispatchEvent(
       new MouseEvent("click", { bubbles: true }),
     );
 
     expect(window.Audio).toHaveBeenCalledOnce();
     expect(window.Audio.mock.calls[0][0]).toMatch(/\/ping\.mp3$/);
+    expect(audio.load).toHaveBeenCalledOnce();
     expect(audio.play).toHaveBeenCalledOnce();
     expect(audio.loop).toBe(false);
     expect(audio.playbackRate).toBe(1.11);

@@ -22,6 +22,8 @@ body {
 
 .page {
   width: min(1440px, 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   padding: 24px 40px 32px;
 }
@@ -186,7 +188,8 @@ h1 span {
 
 .radar-chart-wrap {
   position: relative;
-  width: min(790px, 100%, calc(100vh - 175px));
+  width: min(790px, 100%, calc(100vh - 195px));
+  width: min(790px, 100%, calc(100dvh - 195px));
   margin: 8px auto 0;
 }
 
