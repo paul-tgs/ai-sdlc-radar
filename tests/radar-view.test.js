@@ -169,7 +169,7 @@ describe("createRadarSvg", () => {
     );
     expect(
       svg.querySelector(".radar-sweep").style.getPropertyValue("--sweep-start-angle"),
-    ).toBe("-72deg");
+    ).toBe("-82deg");
     expect(
       svg.querySelector(".radar-point").style.getPropertyValue("--reveal-delay"),
     ).not.toBe("");

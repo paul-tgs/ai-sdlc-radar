@@ -44,11 +44,11 @@ describe("validateRoadmap", () => {
         JSON.stringify(validateRoadmapSchema.errors),
       ).toBe(true);
     }
-    expect(kmpRoadmap.items).toHaveLength(40);
+    expect(kmpRoadmap.items).toHaveLength(52);
     expect(kmpRoadmap.items).toContainEqual(
       expect.objectContaining({
         id: "matt-pocock-skills",
-        name: "Matt Pottock Skills",
+        name: "Matt Pocock Skills",
         status: "adopt",
       }),
     );
@@ -57,7 +57,7 @@ describe("validateRoadmap", () => {
         id: "memory-md",
         name: "MEMORY.md",
         stage: "agent-memory",
-        status: "hold",
+        status: "trial",
       }),
     );
   });
