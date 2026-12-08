@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import demoRoadmap from "../data/ai-sdlc.json";
-import kmpRoadmap from "../data/ios-android-kmp.json";
-import { createRadarSvg } from "../radar-svg.js";
+import demoRoadmap from "../radar/data/ai-sdlc.json";
+import kmpRoadmap from "../radar/data/ios-android-kmp.json";
+import { createRadarSvg } from "../radar/js/radar-svg.js";
 import {
   INITIAL_VIEW_BOX,
   LOWER_STAGE_LABEL_INSET,
   MIN_VIEW_BOX_SIZE,
   SECTOR_GRADIENTS,
   STAGE_MARKER_COLORS,
-} from "../radar-constants.js";
-import { attachZoomControls } from "../zoom-controls.js";
+} from "../radar/js/radar-constants.js";
+import { attachZoomControls } from "../radar/js/zoom-controls.js";
 
 describe("createRadarSvg", () => {
   afterEach(() => {
@@ -47,7 +47,7 @@ describe("createRadarSvg", () => {
     );
 
     expect(window.Audio).toHaveBeenCalledOnce();
-    expect(window.Audio.mock.calls[0][0]).toMatch(/\/ping\.mp3$/);
+    expect(window.Audio.mock.calls[0][0]).toMatch(/\/audio\/ping\.mp3$/);
     expect(audio.load).toHaveBeenCalledOnce();
     expect(audio.play).toHaveBeenCalledOnce();
     expect(audio.loop).toBe(false);
