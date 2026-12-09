@@ -20,7 +20,7 @@ import {
   STAGE_MARKER_COLORS,
   SWEEP_ANCHOR_STAGE_ID,
 } from "./radar-constants.js";
-import { ALL_FILTER, STATUSES, itemMatchesFilter, resolveFilter } from "./roadmap.js";
+import { ALL_FILTER, STATUSES, itemMatchesFilter, resolveFilter } from "./radar.js";
 import { playSonarPing, preloadSonarPing } from "./radar-sound.js";
 
 function polarPoint(radius, angleDegrees) {

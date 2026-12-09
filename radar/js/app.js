@@ -1,6 +1,6 @@
-import { ALL_FILTER, ROADMAP_SOURCES, resolveFilter, resolveRoadmapSource } from "./roadmap.js";
+import { ALL_FILTER, RADAR_SOURCES, resolveFilter, resolveRadarSource } from "./radar.js";
 import { createElement } from "./dom.js";
-import { renderRoadmap } from "./radar-view.js";
+import { renderRadar } from "./radar-view.js";
 
 const diagram = document.querySelector("#diagram");
 const dataSource = document.querySelector("#data-source");
@@ -16,8 +16,8 @@ function renderSourceUrl(url) {
   sourceUrl.hidden = false;
 }
 
-let roadmapLoadSequence = 0;
-// The rendered roadmap, so a filter-only hash change does not reload or re-render.
+let radarLoadSequence = 0;
+// The rendered radar, so a filter-only hash change does not reload or re-render.
 let current = null;
 
 // Hash format: #<source> or #<source>/<filter>, for example #ios-android-kmp/ios.
@@ -34,28 +34,28 @@ function replaceHash(hash) {
   if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
 }
 
-async function loadRoadmap(source, requestedFilter) {
-  const loadSequence = ++roadmapLoadSequence;
+async function loadRadar(source, requestedFilter) {
+  const loadSequence = ++radarLoadSequence;
   renderSourceUrl(null);
   try {
-    const sourceConfig = ROADMAP_SOURCES[source];
+    const sourceConfig = RADAR_SOURCES[source];
     renderSourceUrl(sourceConfig.url);
     const response = await fetch(sourceConfig.path);
-    if (!response.ok) throw new Error(`Could not load roadmap (${response.status}).`);
-    const roadmap = await response.json();
-    if (loadSequence !== roadmapLoadSequence) return;
-    const filter = resolveFilter(roadmap, requestedFilter);
+    if (!response.ok) throw new Error(`Could not load radar (${response.status}).`);
+    const radar = await response.json();
+    if (loadSequence !== radarLoadSequence) return;
+    const filter = resolveFilter(radar, requestedFilter);
     replaceHash(formatHash(source, filter));
-    const view = renderRoadmap(roadmap, diagram, {
+    const view = renderRadar(radar, diagram, {
       filter,
       onFilterChange: (filterId) => {
         current.filter = filterId;
         replaceHash(formatHash(source, filterId));
       },
     });
-    current = { source, roadmap, filter, view };
+    current = { source, radar, filter, view };
   } catch (error) {
-    if (loadSequence !== roadmapLoadSequence) return;
+    if (loadSequence !== radarLoadSequence) return;
     current = null;
     console.error(error);
     renderSourceUrl(null);
@@ -69,12 +69,12 @@ async function loadRoadmap(source, requestedFilter) {
   }
 }
 
-function syncRoadmapSourceFromUrl() {
+function syncRadarSourceFromUrl() {
   const requested = parseHash(window.location.hash);
-  const source = resolveRoadmapSource(requested.source);
+  const source = resolveRadarSource(requested.source);
   dataSource.value = source;
   if (current?.source === source) {
-    const filter = resolveFilter(current.roadmap, requested.filter);
+    const filter = resolveFilter(current.radar, requested.filter);
     replaceHash(formatHash(source, filter));
     if (filter !== current.filter) {
       current.filter = filter;
@@ -84,13 +84,13 @@ function syncRoadmapSourceFromUrl() {
   }
   replaceHash(formatHash(source, requested.filter));
   current = null;
-  loadRoadmap(source, requested.filter);
+  loadRadar(source, requested.filter);
 }
 
 dataSource.addEventListener("change", () => {
   const hash = `#${dataSource.value}`;
   if (window.location.hash !== hash) window.location.hash = dataSource.value;
 });
-window.addEventListener("hashchange", syncRoadmapSourceFromUrl);
-syncRoadmapSourceFromUrl();
+window.addEventListener("hashchange", syncRadarSourceFromUrl);
+syncRadarSourceFromUrl();
 

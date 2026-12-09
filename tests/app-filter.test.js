@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import kmpRoadmap from "../radar/data/ios-android-kmp.json";
+import kmpRadar from "../radar/data/ios-android-kmp.json";
 
 const visibleIds = () =>
   [...document.querySelectorAll(".radar-point:not(.is-filtered-out)")].map((point) =>
@@ -16,7 +16,7 @@ describe("platform filter in the URL", () => {
   it("reads, canonicalizes, and writes the filter in the hash without reloading", async () => {
     document.body.innerHTML = `
       <select id="data-source">
-        <option value="demo">demo</option>
+        <option value="human">human</option>
         <option value="ios-android-kmp">iOS, Android &amp; KMP</option>
       </select>
       <a id="source-url" class="source-url" hidden></a>
@@ -29,7 +29,7 @@ describe("platform filter in the URL", () => {
     });
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: () => Promise.resolve(kmpRoadmap),
+      json: () => Promise.resolve(kmpRadar),
     });
     vi.stubGlobal(
       "Audio",
@@ -52,7 +52,7 @@ describe("platform filter in the URL", () => {
       .querySelector('.radar-filter-option[data-filter="all"]')
       .dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(window.location.hash).toBe("#ios-android-kmp");
-    expect(visibleIds()).toHaveLength(kmpRoadmap.items.length);
+    expect(visibleIds()).toHaveLength(kmpRadar.items.length);
 
     const svg = document.querySelector(".radar-svg");
     window.history.replaceState(null, "", "/#ios-android-kmp/kmp");
@@ -65,6 +65,6 @@ describe("platform filter in the URL", () => {
     window.history.replaceState(null, "", "/#ios-android-kmp/web");
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     expect(window.location.hash).toBe("#ios-android-kmp");
-    expect(visibleIds()).toHaveLength(kmpRoadmap.items.length);
+    expect(visibleIds()).toHaveLength(kmpRadar.items.length);
   });
 });

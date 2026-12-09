@@ -1,7 +1,6 @@
 export const STATUSES = ["adopt", "trial", "assess", "hold"];
 
-export const ROADMAP_SOURCES = {
-  demo: { path: "./data/demo.json", url: null },
+export const RADAR_SOURCES = {
   human: {
     path: "./data/human.json",
     url: "https://github.com/gethuman-sh/human",
@@ -16,9 +15,9 @@ export const ROADMAP_SOURCES = {
   },
 };
 
-export function resolveRoadmapSource(requestedSource) {
+export function resolveRadarSource(requestedSource) {
   const source = requestedSource?.toLowerCase();
-  return Object.hasOwn(ROADMAP_SOURCES, source) ? source : "demo";
+  return Object.hasOwn(RADAR_SOURCES, source) ? source : "ios-android-kmp";
 }
 
 function isGitHubRepoUrl(value) {
@@ -68,7 +67,7 @@ function isValidExternalUrl(value) {
   }
 }
 
-export function validateRoadmap(data) {
+export function validateRadar(data) {
   if (
     !data ||
     typeof data !== "object" ||
@@ -76,7 +75,7 @@ export function validateRoadmap(data) {
     !Array.isArray(data.stages) ||
     !Array.isArray(data.items)
   ) {
-    throw new Error("Roadmap JSON must include stages and items arrays.");
+    throw new Error("Radar JSON must include stages and items arrays.");
   }
 
   const stageIds = new Set();
@@ -100,7 +99,7 @@ export function validateRoadmap(data) {
   const filterIds = new Set();
   if (data.filters !== undefined) {
     if (!Array.isArray(data.filters) || data.filters.length === 0) {
-      throw new Error("Roadmap filters must be a non-empty array.");
+      throw new Error("Radar filters must be a non-empty array.");
     }
     for (const filter of data.filters) {
       if (
@@ -141,7 +140,7 @@ export function validateRoadmap(data) {
       (item.url !== undefined && !isValidExternalUrl(item.url)) ||
       (item.github !== undefined && (!isGitHubRepoUrl(item.url) || !isValidGitHubMeta(item.github)))
     ) {
-      throw new Error(`Invalid roadmap item: ${item?.id || "(missing id)"}.`);
+      throw new Error(`Invalid radar item: ${item?.id || "(missing id)"}.`);
     }
     itemIds.add(item.id);
   }
@@ -151,7 +150,7 @@ export function validateRoadmap(data) {
     !data.name ||
     Object.keys(data).some((key) => !["name", "stages", "filters", "items"].includes(key))
   ) {
-    throw new Error("Roadmap JSON must include a name and only supported properties.");
+    throw new Error("Radar JSON must include a name and only supported properties.");
   }
 
   return data;

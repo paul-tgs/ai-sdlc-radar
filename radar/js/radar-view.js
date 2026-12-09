@@ -1,5 +1,5 @@
 import { createElement } from "./dom.js";
-import { validateRoadmap } from "./roadmap.js";
+import { validateRadar } from "./radar.js";
 import { createRadarSvg } from "./radar-svg.js";
 import { attachZoomControls } from "./zoom-controls.js";
 
@@ -38,8 +38,8 @@ function createHoverCard(item) {
   return card;
 }
 
-export function renderRoadmap(data, diagram, { filter, onFilterChange } = {}) {
-  validateRoadmap(data);
+export function renderRadar(data, diagram, { filter, onFilterChange } = {}) {
+  validateRadar(data);
 
   const radar = createElement("section", "radar");
   const chartWrap = createElement("div", "radar-chart-wrap");

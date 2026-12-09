@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validates roadmap data files and refreshes GitHub stars and license per item.
+// Validates radar data files and refreshes GitHub stars and license per item.
 //
 // Usage:
 //   node scripts/github-meta.mjs                 validate and refresh all radar/data/*.json
@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateRoadmap } from "../radar/js/roadmap.js";
+import { validateRadar } from "../radar/js/radar.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const DATA_DIR = join(ROOT, "radar", "data");
@@ -51,7 +51,7 @@ function formatItem(item) {
 }
 
 // Matches the hand-written layout: one line per stage or filter, one line per item field.
-export function formatRoadmap(data) {
+export function formatRadar(data) {
   const filters = data.filters
     ? [
         '  "filters": [',
@@ -103,7 +103,7 @@ function licenseLabel(license) {
 async function refreshFile(path, { check, token, today }) {
   const label = relative(ROOT, path);
   const data = JSON.parse(readFileSync(path, "utf8"));
-  validateRoadmap(data);
+  validateRadar(data);
   if (check) {
     console.log(`ok    ${label} (${data.items.length} items)`);
     return 0;
@@ -130,8 +130,8 @@ async function refreshFile(path, { check, token, today }) {
     }
   }
 
-  validateRoadmap(data);
-  writeFileSync(path, formatRoadmap(data));
+  validateRadar(data);
+  writeFileSync(path, formatRadar(data));
   return failures;
 }
 

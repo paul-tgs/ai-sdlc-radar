@@ -2,10 +2,10 @@
 
 A static, JSON-driven radar of the tools, workflows, and checks that let coding
 agents build, test, and ship software. Use the data-source dropdown to switch
-between the `demo` roadmap, `human` (a lifecycle map of the
+between the `ios-android-kmp` tool and testing recommendations (the default),
+`human` (a lifecycle map of the
 [Human AI dev rig](https://github.com/gethuman-sh/human)), and the
-[Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook),
-and the `ios-android-kmp` tool and testing recommendations.
+[Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
 
 ## Run locally
 
@@ -51,27 +51,26 @@ radar/              static site, deployed as-is to GitHub Pages
   css/styles.css
   js/               ES modules, entry point app.js
   audio/ping.mp3
-  data/             roadmap JSON files and roadmap.schema.json
+  data/             radar JSON files and radar.schema.json
 scripts/            development helpers, not deployed
 tests/              Vitest suite
 ```
 
-- `js/app.js` synchronizes the selected roadmap source with the URL and loads its data.
+- `js/app.js` synchronizes the selected radar source with the URL and loads its data.
 - `js/radar-view.js` validates data and assembles the chart and item popover.
 - `js/radar-svg.js` builds the SVG radar; `js/zoom-controls.js` handles pan and zoom.
 - `js/radar-sound.js` plays the sweep ping; `js/radar-constants.js` holds layout
   and color constants.
-- `js/roadmap.js` contains source configuration and roadmap validation; `js/dom.js`
+- `js/radar.js` contains source configuration and radar validation; `js/dom.js`
   provides shared HTML and SVG element helpers.
 
-## Roadmap data
+## Radar data
 
-- Each source has a JSON file in `radar/data/` and uses the same roadmap schema.
-  Edit `radar/data/demo.json` to describe your own setup.
-- `radar/data/roadmap.schema.json` defines the JSON Schema; the tests validate every
+- Each source has a JSON file in `radar/data/` and uses the same radar schema.
+- `radar/data/radar.schema.json` defines the JSON Schema; the tests validate every
   shipped dataset against it, and the app validates loaded data before rendering.
-- Share or bookmark a source with `#demo`, `#human`, `#claude-playbook`, or
-  `#ios-android-kmp`; the dropdown and browser back/forward navigation stay in
+- Share or bookmark a source with `#ios-android-kmp`, `#human`, or
+  `#claude-playbook`; the dropdown and browser back/forward navigation stay in
   sync with the URL.
 - `stages` defines the lifecycle quadrants; each has a display name.
 - An optional `filters` list adds a platform filter to the radar core, for
