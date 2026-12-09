@@ -544,32 +544,43 @@ export function createRadarSvg(
           option.id === ALL_FILTER ? "Show all items" : `Show ${option.name} items`,
       });
       let shape;
-      let labelPoint = { x: 500, y: 500 };
+      let label;
+      const labelAttributes = {
+        class: "radar-filter-label",
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+      };
       if (option.id === ALL_FILTER) {
         shape = createSvgElement("circle", { cx: 500, cy: 500, r: FILTER_ALL_RADIUS });
+        label = createSvgElement("text", { x: 500, y: 500, ...labelAttributes }, option.name);
       } else {
         const start = firstStart + (index - 1) * segmentAngle + FILTER_SEGMENT_GAP_DEGREES / 2;
         const end = start + segmentAngle - FILTER_SEGMENT_GAP_DEGREES;
         shape = createSvgElement("path", {
           d: annularSectorPath(innerRadius, FILTER_RING_RADIUS, start, end),
         });
-        labelPoint = polarPoint((innerRadius + FILTER_RING_RADIUS) / 2, (start + end) / 2);
+        // Like the stage headings: the label follows the ring, and runs the other
+        // way on the lower half so it is never upside down.
+        const lowerHalf = Math.sin((((start + end) / 2) * Math.PI) / 180) > 0;
+        const pathId = `radar-filter-path-${option.id}`;
+        definitions.append(
+          createSvgElement("path", {
+            id: pathId,
+            d: arcPath(
+              (innerRadius + FILTER_RING_RADIUS) / 2,
+              lowerHalf ? end : start,
+              lowerHalf ? start : end,
+              lowerHalf ? 0 : 1,
+            ),
+          }),
+        );
+        label = createSvgElement("text", labelAttributes);
+        label.append(
+          createSvgElement("textPath", { href: `#${pathId}`, startOffset: "50%" }, option.name),
+        );
       }
       shape.setAttribute("class", "radar-filter-shape");
-      button.append(
-        shape,
-        createSvgElement(
-          "text",
-          {
-            x: labelPoint.x,
-            y: labelPoint.y,
-            class: "radar-filter-label",
-            "text-anchor": "middle",
-            "dominant-baseline": "central",
-          },
-          option.name,
-        ),
-      );
+      button.append(shape, label);
       button.addEventListener("click", () => selectFilter(option.id));
       button.addEventListener("keydown", (event) => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];

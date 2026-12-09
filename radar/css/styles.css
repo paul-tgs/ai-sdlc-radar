@@ -351,7 +351,7 @@ h1 span {
 
 .radar-filter-label {
   fill: #9fc797;
-  font: 600 8.5px var(--mono);
+  font: 700 11px var(--mono);
   letter-spacing: 0.02em;
   pointer-events: none;
 }
