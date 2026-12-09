@@ -32,7 +32,7 @@ export const STAGE_MARKER_COLORS = {
   "unit-testing": "#56a8ed",
   "device-control": "#ef9e5e",
   "ui-e2e-testing": "#e8c85a",
-  "release-feedback": "#d98af0",
+  "release-monitoring": "#d98af0",
 };
 export const FALLBACK_MARKER_COLORS = [
   "#80ed63",

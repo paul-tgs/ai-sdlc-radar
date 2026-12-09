@@ -9,7 +9,7 @@
     { "id": "unit-testing", "number": "06", "name": "Unit & Screenshot Testing" },
     { "id": "device-control", "number": "07", "name": "Device & Build Control" },
     { "id": "ui-e2e-testing", "number": "08", "name": "UI & E2E Testing" },
-    { "id": "release-feedback", "number": "09", "name": "Release & Production Feedback" }
+    { "id": "release-monitoring", "number": "09", "name": "Release & Production Monitoring" }
   ],
   "filters": [
     { "id": "kmp", "name": "KMP" },
@@ -24,7 +24,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/headroomlabs-ai/headroom",
-      "github": { "stars": 81779, "license": "Apache-2.0", "checked": "2026-12-09" }
+      "github": { "stars": 81778, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "serena",
@@ -51,7 +51,7 @@
       "stage": "token-efficiency",
       "status": "trial",
       "url": "https://github.com/JuliusBrussee/caveman",
-      "github": { "stars": 125724, "license": "Apache-2.0", "checked": "2026-12-09" }
+      "github": { "stars": 125727, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "asd-ste100",
@@ -69,7 +69,7 @@
       "stage": "architecture-workflows",
       "status": "adopt",
       "url": "https://github.com/mattpocock/skills",
-      "github": { "stars": 343295, "license": "MIT", "checked": "2026-12-09" }
+      "github": { "stars": 343301, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "litellm",
@@ -78,7 +78,7 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/BerriAI/litellm",
-      "github": { "stars": 64809, "license": "Other", "checked": "2026-12-09" }
+      "github": { "stars": 64811, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "pi",
@@ -96,7 +96,7 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/anomalyco/opencode",
-      "github": { "stars": 231954, "license": "MIT", "checked": "2026-12-09" }
+      "github": { "stars": 231952, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "claude-code",
@@ -105,7 +105,7 @@
       "stage": "architecture-workflows",
       "status": "adopt",
       "url": "https://github.com/anthropics/claude-code",
-      "github": { "stars": 158597, "license": null, "checked": "2026-12-09" }
+      "github": { "stars": 158599, "license": null, "checked": "2026-12-09" }
     },
     {
       "id": "aidlc-workflows",
@@ -117,13 +117,22 @@
       "github": { "stars": 6477, "license": "MIT-0", "checked": "2026-12-09" }
     },
     {
+      "id": "claude-code-security-review",
+      "name": "Claude Code Security Review",
+      "detail": "GitHub Action that runs a Claude security review on each pull request. It finds logic and auth bugs that pattern scanners miss, but results change from run to run. Use it on top of Dependabot and CodeQL, not instead of them.",
+      "stage": "architecture-workflows",
+      "status": "assess",
+      "url": "https://github.com/anthropics/claude-code-security-review",
+      "github": { "stars": 7313, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
       "id": "herdr",
       "name": "Herdr",
       "detail": "Rust terminal multiplexer for coding agents that runs inside the existing terminal. Agents keep running in a background server, each pane shows working, blocked, or done, and agents can spawn and prompt each other through a CLI and socket API. No sandbox: what one agent sends to another pane runs with your user rights. Overlaps with Orca.",
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/herdrdev/herdr",
-      "github": { "stars": 54926, "license": "Apache-2.0", "checked": "2026-12-09" }
+      "github": { "stars": 54929, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "orca",
@@ -132,7 +141,7 @@
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/stablyai/orca",
-      "github": { "stars": 168151, "license": "MIT", "checked": "2026-12-09" }
+      "github": { "stars": 168174, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "superpowers",
@@ -141,7 +150,7 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/obra/superpowers",
-      "github": { "stars": 335224, "license": "MIT", "checked": "2026-12-09" }
+      "github": { "stars": 335228, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "anthropic-skills",
@@ -150,7 +159,7 @@
       "stage": "agent-context",
       "status": "adopt",
       "url": "https://github.com/anthropics/skills",
-      "github": { "stars": 206140, "license": null, "checked": "2026-12-09" }
+      "github": { "stars": 206142, "license": null, "checked": "2026-12-09" }
     },
     {
       "id": "agent-skills-standard",
@@ -178,6 +187,15 @@
       "status": "assess",
       "url": "https://github.com/trailofbits/skills",
       "github": { "stars": 8727, "license": "CC-BY-SA-4.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "snyk-agent-scan",
+      "name": "Snyk Agent Scan",
+      "detail": "Scans installed MCP servers and agent skills for tool poisoning, prompt injection, and changed tool descriptions. Run it before adding a third-party skill or MCP server. Formerly Invariant mcp-scan.",
+      "stage": "agent-context",
+      "status": "assess",
+      "url": "https://github.com/snyk/agent-scan",
+      "github": { "stars": 3330, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "claude-code-sandbox",
@@ -240,7 +258,7 @@
       "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/volcengine/OpenViking",
-      "github": { "stars": 43415, "license": "AGPL-3.0", "checked": "2026-12-09" }
+      "github": { "stars": 43416, "license": "AGPL-3.0", "checked": "2026-12-09" }
     },
     {
       "id": "claude-mem",
@@ -249,7 +267,7 @@
       "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/thedotmack/claude-mem",
-      "github": { "stars": 122298, "license": "Apache-2.0", "checked": "2026-12-09" }
+      "github": { "stars": 122300, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "mem0",
@@ -430,6 +448,42 @@
       "status": "adopt",
       "url": "https://github.com/gitleaks/gitleaks",
       "github": { "stars": 31679, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "dependabot-gradle-submission",
+      "name": "Dependabot + Gradle dependency submission",
+      "detail": "Free CVE alerts on GitHub. Dependabot cannot resolve KMP Gradle builds by itself, so run the gradle/actions dependency-submission action to upload the resolved graph. SwiftPM Package.resolved is read directly. Agents must not merge a pull request with open critical alerts.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "url": "https://github.com/gradle/actions",
+      "github": { "stars": 358, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "gradle-dependency-verification",
+      "name": "Gradle dependency verification",
+      "detail": "Supply-chain gate: verification-metadata.xml pins checksums and signatures for every dependency, and gradle/actions/wrapper-validation checks the Gradle wrapper. When an agent adds a dependency, the build fails until the metadata is updated, so every new dependency shows up in review.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["kmp","android"],
+      "url": "https://docs.gradle.org/current/userguide/dependency_verification.html"
+    },
+    {
+      "id": "snyk-cli",
+      "name": "Snyk CLI",
+      "detail": "Commercial dependency and code scanner with Gradle, SwiftPM, and CocoaPods support. The CLI includes an MCP server (snyk mcp), so agents can scan and fix their own changes. Overlaps with Dependabot; worth it only if the company already has a license.",
+      "stage": "static-checks",
+      "status": "assess",
+      "url": "https://github.com/snyk/cli",
+      "github": { "stars": 5727, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "codeql",
+      "name": "CodeQL",
+      "detail": "GitHub code scanning with Kotlin and Swift support. It needs a full build, which is slow on macOS runners, so run it nightly or on main, not as an agent's fast self-check.",
+      "stage": "static-checks",
+      "status": "assess",
+      "url": "https://github.com/github/codeql",
+      "github": { "stars": 10479, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "kmp-unit-test-baseline",
@@ -628,7 +682,7 @@
       "id": "firebase-remote-config",
       "name": "Firebase Remote Config",
       "detail": "Server-side parameters and feature flags for Android and iOS apps, with conditions, staged rollouts, and A/B tests. The Firebase MCP server (npx -y firebase-tools@latest mcp --only remoteconfig) lets agents read the active template and publish or roll back versions. Publishing changes live apps, so keep a human approval step.",
-      "stage": "release-feedback",
+      "stage": "release-monitoring",
       "status": "adopt",
       "platforms": ["android","ios"],
       "url": "https://firebase.google.com/docs/remote-config"
@@ -637,7 +691,7 @@
       "id": "firebase-crashlytics",
       "name": "Firebase Crashlytics",
       "detail": "Real-time crash and non-fatal reporting for Android and iOS, grouped into issues with stack traces and affected versions. The Firebase MCP server (--only crashlytics) lets agents list issues and events, pull aggregated reports, add notes, and open or close issues, so a crash can go straight into a fix workflow.",
-      "stage": "release-feedback",
+      "stage": "release-monitoring",
       "status": "adopt",
       "platforms": ["android","ios"],
       "url": "https://firebase.google.com/docs/crashlytics"
@@ -646,7 +700,7 @@
       "id": "google-analytics-firebase",
       "name": "Google Analytics for Firebase",
       "detail": "Event and user-property analytics for Android and iOS, and the audience source for Remote Config conditions and A/B tests. The Firebase MCP server has no Analytics tools; agents query GA4 data through the separate, read-only Google Analytics MCP server (pipx run analytics-mcp) with run_report and run_realtime_report. Collection on our apps needs user consent.",
-      "stage": "release-feedback",
+      "stage": "release-monitoring",
       "status": "adopt",
       "platforms": ["android","ios"],
       "url": "https://firebase.google.com/docs/analytics"

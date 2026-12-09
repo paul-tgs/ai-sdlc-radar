@@ -46,7 +46,7 @@ describe("validateRadar", () => {
         JSON.stringify(validateRadarSchema.errors),
       ).toBe(true);
     }
-    expect(kmpRadar.items).toHaveLength(68);
+    expect(kmpRadar.items).toHaveLength(74);
     expect(kmpRadar.items).toContainEqual(
       expect.objectContaining({
         id: "matt-pocock-skills",
