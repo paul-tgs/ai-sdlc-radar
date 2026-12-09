@@ -87,7 +87,7 @@ async function fetchRepo(fullName, token) {
   const response = await fetch(`https://api.github.com/repos/${fullName}`, {
     headers: {
       Accept: "application/vnd.github+json",
-      "User-Agent": "ai-sdlc-radar-github-meta",
+      "User-Agent": "agentic-engineering-radar-github-meta",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   });
