@@ -47,7 +47,7 @@ describe("validateRoadmap", () => {
         JSON.stringify(validateRoadmapSchema.errors),
       ).toBe(true);
     }
-    expect(kmpRoadmap.items).toHaveLength(64);
+    expect(kmpRoadmap.items).toHaveLength(68);
     expect(kmpRoadmap.items).toContainEqual(
       expect.objectContaining({
         id: "matt-pocock-skills",
@@ -59,7 +59,7 @@ describe("validateRoadmap", () => {
       expect.objectContaining({
         id: "memory-md",
         name: "MEMORY.md",
-        stage: "agent-memory",
+        stage: "agent-context",
         status: "trial",
       }),
     );

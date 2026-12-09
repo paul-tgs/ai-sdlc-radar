@@ -26,8 +26,8 @@ export const SECTOR_GRADIENTS = [
 export const STAGE_MARKER_COLORS = {
   "token-efficiency": "#80ed63",
   "architecture-workflows": "#52d7b4",
-  "agent-memory": "#45c7d7",
-  "agent-skills": "#aa95f5",
+  "agent-isolation": "#f07892",
+  "agent-context": "#aa95f5",
   "static-checks": "#c9d4de",
   "unit-testing": "#56a8ed",
   "device-control": "#ef9e5e",

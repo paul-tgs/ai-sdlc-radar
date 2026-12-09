@@ -272,12 +272,12 @@ export function createRadarSvg(
 
   for (const status of STATUSES) {
     const [innerRadius, outerRadius] = RING_BOUNDS[status];
-    const memoryIndex = data.stages.findIndex(
-      (stage) => stage.id === "agent-memory",
+    const contextIndex = data.stages.findIndex(
+      (stage) => stage.id === "agent-context",
     );
     const labelAngle =
-      memoryIndex >= 0
-        ? FIRST_STAGE_START + (memoryIndex + 1) * sectorAngle
+      contextIndex >= 0
+        ? FIRST_STAGE_START + (contextIndex + 1) * sectorAngle
         : -27;
     const labelRadius = (innerRadius + outerRadius) / 2;
     const labelPoint = polarPoint(labelRadius, labelAngle);
