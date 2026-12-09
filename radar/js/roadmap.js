@@ -39,6 +39,27 @@ function isValidGitHubMeta(value) {
   );
 }
 
+export const ALL_FILTER = "all";
+
+function isValidPlatformList(value, filterIds) {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    new Set(value).size === value.length &&
+    value.every((platform) => filterIds.has(platform))
+  );
+}
+
+// Items without platforms are platform-neutral and match every filter.
+export function itemMatchesFilter(item, filterId) {
+  return filterId === ALL_FILTER || !item.platforms || item.platforms.includes(filterId);
+}
+
+export function resolveFilter(data, requestedFilter) {
+  const filter = requestedFilter?.toLowerCase();
+  return data.filters?.some((entry) => entry.id === filter) ? filter : ALL_FILTER;
+}
+
 function isValidExternalUrl(value) {
   try {
     return ["http:", "https:"].includes(new URL(value).protocol);
@@ -76,13 +97,37 @@ export function validateRoadmap(data) {
     stageIds.add(stage.id);
   }
 
+  const filterIds = new Set();
+  if (data.filters !== undefined) {
+    if (!Array.isArray(data.filters) || data.filters.length === 0) {
+      throw new Error("Roadmap filters must be a non-empty array.");
+    }
+    for (const filter of data.filters) {
+      if (
+        !filter ||
+        Object.keys(filter).some((key) => !["id", "name"].includes(key)) ||
+        typeof filter.id !== "string" ||
+        !/^[a-z0-9-]+$/.test(filter.id) ||
+        filter.id === ALL_FILTER ||
+        typeof filter.name !== "string" ||
+        !filter.name ||
+        filterIds.has(filter.id)
+      ) {
+        throw new Error("Each filter must have a unique id and name.");
+      }
+      filterIds.add(filter.id);
+    }
+  }
+
   const itemIds = new Set();
   for (const item of data.items) {
     if (
       !item ||
       Object.keys(item).some(
-        (key) => !["id", "name", "detail", "stage", "status", "url", "github"].includes(key),
+        (key) =>
+          !["id", "name", "detail", "stage", "status", "platforms", "url", "github"].includes(key),
       ) ||
+      (item.platforms !== undefined && !isValidPlatformList(item.platforms, filterIds)) ||
       typeof item.id !== "string" ||
       !item.id ||
       typeof item.name !== "string" ||
@@ -104,7 +149,7 @@ export function validateRoadmap(data) {
   if (
     typeof data.name !== "string" ||
     !data.name ||
-    Object.keys(data).some((key) => !["name", "stages", "items"].includes(key))
+    Object.keys(data).some((key) => !["name", "stages", "filters", "items"].includes(key))
   ) {
     throw new Error("Roadmap JSON must include a name and only supported properties.");
   }

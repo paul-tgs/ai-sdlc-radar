@@ -50,14 +50,22 @@ function formatItem(item) {
   return `    {\n${lines.join(",\n")}\n    }`;
 }
 
-// Matches the hand-written layout: one line per stage, one line per item field.
+// Matches the hand-written layout: one line per stage or filter, one line per item field.
 export function formatRoadmap(data) {
+  const filters = data.filters
+    ? [
+        '  "filters": [',
+        data.filters.map((filter) => `    ${inlineObject(filter)}`).join(",\n"),
+        "  ],",
+      ]
+    : [];
   return [
     "{",
     `  "name": ${JSON.stringify(data.name)},`,
     '  "stages": [',
     data.stages.map((stage) => `    ${inlineObject(stage)}`).join(",\n"),
     "  ],",
+    ...filters,
     '  "items": [',
     data.items.map(formatItem).join(",\n"),
     "  ]",

@@ -73,6 +73,12 @@ tests/              Vitest suite
   `#ios-android-kmp`; the dropdown and browser back/forward navigation stay in
   sync with the URL.
 - `stages` defines the lifecycle quadrants; each has a display name.
+- An optional `filters` list adds a platform filter to the radar core, for
+  example `KMP`, `Android`, and `iOS` on `#ios-android-kmp`. Tag an item with
+  `platforms` (filter ids) when it applies to specific platforms only. Items
+  without `platforms` are platform-neutral and show under every filter. The
+  selected filter is part of the URL, for example `#ios-android-kmp/ios`, and
+  is replaced in place, so filter changes do not add history entries.
 - Each `items` entry belongs to a stage and uses one radar status:
   `adopt`, `trial`, `assess`, or `hold`.
 - Add an optional `url` to an item to show a link to its software in the hover
@@ -93,7 +99,12 @@ The radar has one quadrant per lifecycle stage and four status rings ordered
 from the center outward: **Adopt**, **Trial**, **Assess**, and **Hold**. Their
 labels appear on the upper vertical segment divider, centered within their
 respective rings. Within each stage, items sharing a status are evenly spaced
-along that status ring. Hover anywhere within a ring band to highlight that
+along that status ring; when a ring holds more than three items, they alternate
+between two radial lanes. With filters, the core shows an **All** disk and one
+ring segment per filter. Click a segment, or use the arrow keys, to show only
+matching and platform-neutral items; the sweep then runs again to reveal them.
+Item numbers stay the same under every filter. Without filters, clicking the
+core runs the sweep. Hover anywhere within a ring band to highlight that
 status across all lifecycle stages and gray out the other rings. Focusing an
 item or hovering a status label highlights its ring as well. Item labels are
 centered on their markers' radial axes and wrap more tightly when they would

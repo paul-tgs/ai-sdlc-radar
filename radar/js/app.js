@@ -1,4 +1,4 @@
-import { ROADMAP_SOURCES, resolveRoadmapSource } from "./roadmap.js";
+import { ALL_FILTER, ROADMAP_SOURCES, resolveFilter, resolveRoadmapSource } from "./roadmap.js";
 import { createElement } from "./dom.js";
 import { renderRoadmap } from "./radar-view.js";
 
@@ -17,8 +17,24 @@ function renderSourceUrl(url) {
 }
 
 let roadmapLoadSequence = 0;
+// The rendered roadmap, so a filter-only hash change does not reload or re-render.
+let current = null;
 
-async function loadRoadmap(source) {
+// Hash format: #<source> or #<source>/<filter>, for example #ios-android-kmp/ios.
+function parseHash(hash) {
+  const [source = "", filter = ""] = hash.replace(/^#/, "").toLowerCase().split("/");
+  return { source, filter };
+}
+
+function formatHash(source, filter) {
+  return filter && filter !== ALL_FILTER ? `#${source}/${filter}` : `#${source}`;
+}
+
+function replaceHash(hash) {
+  if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
+}
+
+async function loadRoadmap(source, requestedFilter) {
   const loadSequence = ++roadmapLoadSequence;
   renderSourceUrl(null);
   try {
@@ -28,9 +44,19 @@ async function loadRoadmap(source) {
     if (!response.ok) throw new Error(`Could not load roadmap (${response.status}).`);
     const roadmap = await response.json();
     if (loadSequence !== roadmapLoadSequence) return;
-    renderRoadmap(roadmap, diagram);
+    const filter = resolveFilter(roadmap, requestedFilter);
+    replaceHash(formatHash(source, filter));
+    const view = renderRoadmap(roadmap, diagram, {
+      filter,
+      onFilterChange: (filterId) => {
+        current.filter = filterId;
+        replaceHash(formatHash(source, filterId));
+      },
+    });
+    current = { source, roadmap, filter, view };
   } catch (error) {
     if (loadSequence !== roadmapLoadSequence) return;
+    current = null;
     console.error(error);
     renderSourceUrl(null);
     diagram.replaceChildren(
@@ -44,14 +70,21 @@ async function loadRoadmap(source) {
 }
 
 function syncRoadmapSourceFromUrl() {
-  const requestedSource = window.location.hash.slice(1).toLowerCase();
-  const source = resolveRoadmapSource(requestedSource);
-  const canonicalHash = `#${source}`;
-  if (window.location.hash !== canonicalHash) {
-    window.history.replaceState(null, "", canonicalHash);
-  }
+  const requested = parseHash(window.location.hash);
+  const source = resolveRoadmapSource(requested.source);
   dataSource.value = source;
-  loadRoadmap(source);
+  if (current?.source === source) {
+    const filter = resolveFilter(current.roadmap, requested.filter);
+    replaceHash(formatHash(source, filter));
+    if (filter !== current.filter) {
+      current.filter = filter;
+      current.view.setFilter(filter);
+    }
+    return;
+  }
+  replaceHash(formatHash(source, requested.filter));
+  current = null;
+  loadRoadmap(source, requested.filter);
 }
 
 dataSource.addEventListener("change", () => {

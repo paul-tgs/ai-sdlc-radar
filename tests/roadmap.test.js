@@ -6,7 +6,10 @@ import humanRoadmap from "../radar/data/human.json";
 import kmpRoadmap from "../radar/data/ios-android-kmp.json";
 import roadmapSchema from "../radar/data/roadmap.schema.json";
 import {
+  ALL_FILTER,
   ROADMAP_SOURCES,
+  itemMatchesFilter,
+  resolveFilter,
   resolveRoadmapSource,
   validateRoadmap,
 } from "../radar/js/roadmap.js";
@@ -44,7 +47,7 @@ describe("validateRoadmap", () => {
         JSON.stringify(validateRoadmapSchema.errors),
       ).toBe(true);
     }
-    expect(kmpRoadmap.items).toHaveLength(52);
+    expect(kmpRoadmap.items).toHaveLength(64);
     expect(kmpRoadmap.items).toContainEqual(
       expect.objectContaining({
         id: "matt-pocock-skills",
@@ -164,6 +167,80 @@ describe("validateRoadmap", () => {
       roadmap.items[0].url = url;
 
       expect(() => validateRoadmap(roadmap)).not.toThrow();
+    }
+  });
+});
+
+function filteredRoadmap() {
+  const roadmap = validRoadmap();
+  roadmap.filters = [
+    { id: "android", name: "Android" },
+    { id: "ios", name: "iOS" },
+  ];
+  roadmap.items[0].platforms = ["android"];
+  return roadmap;
+}
+
+describe("platform filters", () => {
+  it("accepts filters and item platforms in the schema and the validator", () => {
+    const roadmap = filteredRoadmap();
+
+    expect(validateRoadmapSchema(roadmap), JSON.stringify(validateRoadmapSchema.errors)).toBe(
+      true,
+    );
+    expect(validateRoadmap(roadmap)).toBe(roadmap);
+  });
+
+  it.each([
+    ["platforms without roadmap filters", (roadmap) => delete roadmap.filters],
+    ["an unknown platform", (roadmap) => (roadmap.items[0].platforms = ["web"])],
+    ["an empty platform list", (roadmap) => (roadmap.items[0].platforms = [])],
+    ["a duplicate platform", (roadmap) => (roadmap.items[0].platforms = ["ios", "ios"])],
+  ])("rejects items with %s", (_description, modify) => {
+    const roadmap = filteredRoadmap();
+    modify(roadmap);
+
+    expect(() => validateRoadmap(roadmap)).toThrow("Invalid roadmap item:");
+  });
+
+  it.each([
+    ["an empty filter list", (roadmap) => (roadmap.filters = [])],
+    ["the reserved all id", (roadmap) => (roadmap.filters[0].id = ALL_FILTER)],
+    ["a duplicate id", (roadmap) => roadmap.filters.push({ id: "ios", name: "iOS again" })],
+    ["a missing name", (roadmap) => delete roadmap.filters[0].name],
+  ])("rejects filters with %s", (_description, modify) => {
+    const roadmap = filteredRoadmap();
+    delete roadmap.items[0].platforms;
+    modify(roadmap);
+
+    expect(() => validateRoadmap(roadmap)).toThrow(/filter/);
+  });
+
+  it("shows platform-neutral items under every filter", () => {
+    const neutral = { id: "agent" };
+    const android = { id: "cli", platforms: ["android"] };
+
+    expect(itemMatchesFilter(neutral, "ios")).toBe(true);
+    expect(itemMatchesFilter(android, ALL_FILTER)).toBe(true);
+    expect(itemMatchesFilter(android, "android")).toBe(true);
+    expect(itemMatchesFilter(android, "ios")).toBe(false);
+  });
+
+  it("resolves filters case-insensitively and falls back to all", () => {
+    expect(resolveFilter(kmpRoadmap, "IOS")).toBe("ios");
+    expect(resolveFilter(kmpRoadmap, "web")).toBe(ALL_FILTER);
+    expect(resolveFilter(kmpRoadmap, "")).toBe(ALL_FILTER);
+    expect(resolveFilter(demoRoadmap, "ios")).toBe(ALL_FILTER);
+  });
+
+  it("tags every platform-specific KMP radar item", () => {
+    const filterIds = kmpRoadmap.filters.map((filter) => filter.id);
+    expect(filterIds).toEqual(["kmp", "android", "ios"]);
+    for (const id of ["detekt", "swiftlint", "android-cli", "xcode-agent-access", "skie"]) {
+      expect(kmpRoadmap.items.find((item) => item.id === id).platforms).toBeDefined();
+    }
+    for (const id of ["claude-code", "headroom", "gitleaks"]) {
+      expect(kmpRoadmap.items.find((item) => item.id === id).platforms).toBeUndefined();
     }
   });
 });

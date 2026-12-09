@@ -176,6 +176,82 @@ describe("createRadarSvg", () => {
   });
 });
 
+describe("platform filter", () => {
+  const visibleIds = (svg) =>
+    [...svg.querySelectorAll(".radar-point:not(.is-filtered-out)")].map((point) =>
+      point.getAttribute("data-item-id"),
+    );
+  const indexOf = (svg, id) =>
+    svg.querySelector(`.radar-point[data-item-id="${id}"] .radar-point-index`).textContent;
+
+  it("renders the filter ring only for roadmaps with filters", () => {
+    const { svg: kmpSvg } = createRadarSvg(kmpRoadmap, vi.fn(), vi.fn());
+    const { svg: demoSvg } = createRadarSvg(demoRoadmap, vi.fn(), vi.fn());
+
+    const options = [...kmpSvg.querySelectorAll(".radar-filter-option")];
+    expect(options.map((option) => option.getAttribute("data-filter"))).toEqual([
+      "all",
+      "kmp",
+      "android",
+      "ios",
+    ]);
+    expect(kmpSvg.querySelector(".radar-filter").getAttribute("role")).toBe("radiogroup");
+    expect(kmpSvg.querySelector(".radar-sweep-trigger")).toBeNull();
+    expect(kmpSvg.querySelector(".radar-core")).toBeNull();
+    expect(demoSvg.querySelector(".radar-filter")).toBeNull();
+    expect(demoSvg.querySelector(".radar-sweep-trigger")).not.toBeNull();
+  });
+
+  it("shows matching and platform-neutral items, with stable numbers", () => {
+    const onFilterChange = vi.fn();
+    const { svg } = createRadarSvg(kmpRoadmap, vi.fn(), vi.fn(), { onFilterChange });
+    expect(visibleIds(svg)).toHaveLength(kmpRoadmap.items.length);
+    const swiftLintNumber = indexOf(svg, "swiftlint");
+
+    svg.querySelector('.radar-filter-option[data-filter="ios"]').dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    );
+
+    const expected = kmpRoadmap.items
+      .filter((item) => !item.platforms || item.platforms.includes("ios"))
+      .map((item) => item.id);
+    expect(visibleIds(svg).sort()).toEqual(expected.sort());
+    expect(visibleIds(svg)).toContain("claude-code");
+    expect(visibleIds(svg)).not.toContain("android-cli");
+    expect(indexOf(svg, "swiftlint")).toBe(swiftLintNumber);
+    expect(onFilterChange).toHaveBeenCalledWith("ios");
+    expect(svg.dataset.filter).toBe("ios");
+    const hidden = svg.querySelector('.radar-point[data-item-id="android-cli"]');
+    expect(hidden.getAttribute("tabindex")).toBe("-1");
+    expect(hidden.getAttribute("aria-hidden")).toBe("true");
+    expect(
+      svg.querySelector('.radar-filter-option[data-filter="ios"]').getAttribute("aria-checked"),
+    ).toBe("true");
+    expect(svg.querySelector(".radar-point").classList.contains("is-scanning")).toBe(true);
+  });
+
+  it("starts with the requested filter and moves with arrow keys", () => {
+    const onFilterChange = vi.fn();
+    const { svg, setFilter } = createRadarSvg(kmpRoadmap, vi.fn(), vi.fn(), {
+      filter: "kmp",
+      onFilterChange,
+    });
+    expect(visibleIds(svg)).not.toContain("swiftlint");
+    expect(visibleIds(svg)).toContain("detekt");
+
+    svg.querySelector('.radar-filter-option[data-filter="kmp"]').dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    expect(onFilterChange).toHaveBeenLastCalledWith("android");
+    expect(visibleIds(svg)).toContain("android-cli");
+
+    setFilter("unknown");
+    expect(svg.dataset.filter).toBe("all");
+    expect(visibleIds(svg)).toHaveLength(kmpRoadmap.items.length);
+    expect(onFilterChange).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("attachZoomControls", () => {
   function createSvg(onViewChange = vi.fn()) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");

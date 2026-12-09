@@ -38,7 +38,7 @@ function createHoverCard(item) {
   return card;
 }
 
-export function renderRoadmap(data, diagram) {
+export function renderRoadmap(data, diagram, { filter, onFilterChange } = {}) {
   validateRoadmap(data);
 
   const radar = createElement("section", "radar");
@@ -95,10 +95,22 @@ export function renderRoadmap(data, diagram) {
     itemPopover.hidden = true;
   }
 
-  const { svg, layoutPointLabels } = createRadarSvg(data, showItemCard, hideItemCard);
+  const { svg, layoutPointLabels, setFilter } = createRadarSvg(data, showItemCard, hideItemCard, {
+    filter,
+    onFilterChange: (filterId) => {
+      hidePopoverForViewChange();
+      onFilterChange?.(filterId);
+    },
+  });
   chartWrap.append(svg, itemPopover);
   attachZoomControls(svg, hidePopoverForViewChange);
   radar.append(chartWrap);
   diagram.replaceChildren(radar);
   document.fonts.ready.then(layoutPointLabels);
+  return {
+    setFilter(filterId) {
+      hidePopoverForViewChange();
+      setFilter(filterId);
+    },
+  };
 }
