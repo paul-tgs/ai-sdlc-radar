@@ -127,7 +127,7 @@ export function createRadarSvg(
     class: "radar-svg is-scanning",
     viewBox: `${INITIAL_VIEW_BOX.x} ${INITIAL_VIEW_BOX.y} ${INITIAL_VIEW_BOX.size} ${INITIAL_VIEW_BOX.size}`,
     role: "img",
-    "aria-label": `AI-native SDLC radar with ${data.stages.length} stage quadrants.`,
+    "aria-label": `Agentic Engineering radar with ${data.stages.length} stage quadrants.`,
   });
   preloadSonarPing(svg.ownerDocument?.defaultView);
   const definitions = createSvgElement("defs");
@@ -319,7 +319,7 @@ export function createRadarSvg(
           "text-anchor": "middle",
           "dominant-baseline": "middle",
         },
-        "AI SDLC",
+        "Agentic",
       ),
     );
   }

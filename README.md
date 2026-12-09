@@ -1,6 +1,7 @@
-# AI-native SDLC Radar
+# Agentic Engineering Radar
 
-A static, JSON-driven lifecycle diagram. Use the data-source dropdown to switch
+A static, JSON-driven radar of the tools, workflows, and checks that let coding
+agents build, test, and ship software. Use the data-source dropdown to switch
 between the `demo` roadmap, `human` (a lifecycle map of the
 [Human AI dev rig](https://github.com/gethuman-sh/human)), and the
 [Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook),
@@ -66,7 +67,7 @@ tests/              Vitest suite
 ## Roadmap data
 
 - Each source has a JSON file in `radar/data/` and uses the same roadmap schema.
-  Edit `radar/data/ai-sdlc.json` to describe your own setup.
+  Edit `radar/data/demo.json` to describe your own setup.
 - `radar/data/roadmap.schema.json` defines the JSON Schema; the tests validate every
   shipped dataset against it, and the app validates loaded data before rendering.
 - Share or bookmark a source with `#demo`, `#human`, `#claude-playbook`, or

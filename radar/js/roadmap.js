@@ -1,7 +1,7 @@
 export const STATUSES = ["adopt", "trial", "assess", "hold"];
 
 export const ROADMAP_SOURCES = {
-  demo: { path: "./data/ai-sdlc.json", url: null },
+  demo: { path: "./data/demo.json", url: null },
   human: {
     path: "./data/human.json",
     url: "https://github.com/gethuman-sh/human",

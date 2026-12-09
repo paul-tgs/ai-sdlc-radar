@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import demoRoadmap from "../radar/data/ai-sdlc.json";
+import demoRoadmap from "../radar/data/demo.json";
 import kmpRoadmap from "../radar/data/ios-android-kmp.json";
 import { createRadarSvg } from "../radar/js/radar-svg.js";
 import {

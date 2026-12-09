@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import Ajv from "ajv";
-import demoRoadmap from "../radar/data/ai-sdlc.json";
+import demoRoadmap from "../radar/data/demo.json";
 import claudeRoadmap from "../radar/data/claude-playbook.json";
 import humanRoadmap from "../radar/data/human.json";
 import kmpRoadmap from "../radar/data/ios-android-kmp.json";
@@ -255,7 +255,7 @@ describe("resolveRoadmapSource", () => {
   it("falls back to the demo source for unknown hashes", () => {
     expect(resolveRoadmapSource("unknown")).toBe("demo");
     expect(resolveRoadmapSource("")).toBe("demo");
-    expect(ROADMAP_SOURCES.demo.path).toBe("./data/ai-sdlc.json");
+    expect(ROADMAP_SOURCES.demo.path).toBe("./data/demo.json");
     expect(ROADMAP_SOURCES["ios-android-kmp"].path).toBe(
       "./data/ios-android-kmp.json",
     );
