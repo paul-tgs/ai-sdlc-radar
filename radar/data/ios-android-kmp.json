@@ -24,7 +24,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/headroomlabs-ai/headroom",
-      "github": { "stars": 81716, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 81779, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "serena",
@@ -33,7 +33,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/oraios/serena",
-      "github": { "stars": 32054, "license": "Other", "checked": "2026-12-08" }
+      "github": { "stars": 32080, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "rtk",
@@ -42,7 +42,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/rtk-ai/rtk",
-      "github": { "stars": 89129, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 89245, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "caveman",
@@ -51,7 +51,7 @@
       "stage": "token-efficiency",
       "status": "trial",
       "url": "https://github.com/JuliusBrussee/caveman",
-      "github": { "stars": 125539, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 125724, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "asd-ste100",
@@ -60,7 +60,7 @@
       "stage": "token-efficiency",
       "status": "trial",
       "url": "https://github.com/AminBlg/SimpleEnglish",
-      "github": { "stars": 4829, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 4836, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "matt-pocock-skills",
@@ -69,7 +69,7 @@
       "stage": "architecture-workflows",
       "status": "adopt",
       "url": "https://github.com/mattpocock/skills",
-      "github": { "stars": 342507, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 343295, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "litellm",
@@ -77,7 +77,8 @@
       "detail": "Model routing and proxy layer for routing requests across model providers.",
       "stage": "architecture-workflows",
       "status": "trial",
-      "url": "https://www.litellm.ai/"
+      "url": "https://github.com/BerriAI/litellm",
+      "github": { "stars": 64809, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "pi",
@@ -85,7 +86,8 @@
       "detail": "Terminal-based coding agent to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
       "status": "assess",
-      "url": "https://pi.dev/"
+      "url": "https://github.com/earendil-works/pi",
+      "github": { "stars": 126356, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "opencode",
@@ -93,7 +95,8 @@
       "detail": "Open-source AI coding agent to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
       "status": "trial",
-      "url": "https://opencode.ai/"
+      "url": "https://github.com/anomalyco/opencode",
+      "github": { "stars": 231954, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "claude-code",
@@ -101,7 +104,8 @@
       "detail": "Agentic coding tool to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
       "status": "adopt",
-      "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
+      "url": "https://github.com/anthropics/claude-code",
+      "github": { "stars": 158597, "license": null, "checked": "2026-12-09" }
     },
     {
       "id": "aidlc-workflows",
@@ -110,7 +114,7 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/awslabs/aidlc-workflows",
-      "github": { "stars": 6454, "license": "MIT-0", "checked": "2026-12-08" }
+      "github": { "stars": 6477, "license": "MIT-0", "checked": "2026-12-09" }
     },
     {
       "id": "herdr",
@@ -119,7 +123,7 @@
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/herdrdev/herdr",
-      "github": { "stars": 54782, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 54926, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "orca",
@@ -128,7 +132,7 @@
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/stablyai/orca",
-      "github": { "stars": 165365, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 168151, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "superpowers",
@@ -137,7 +141,7 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/obra/superpowers",
-      "github": { "stars": 334754, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 335224, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "anthropic-skills",
@@ -146,7 +150,7 @@
       "stage": "agent-context",
       "status": "adopt",
       "url": "https://github.com/anthropics/skills",
-      "github": { "stars": 205748, "license": null, "checked": "2026-12-08" }
+      "github": { "stars": 206140, "license": null, "checked": "2026-12-09" }
     },
     {
       "id": "agent-skills-standard",
@@ -155,7 +159,7 @@
       "stage": "agent-context",
       "status": "adopt",
       "url": "https://github.com/agentskills/agentskills",
-      "github": { "stars": 27989, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 28019, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "spec-kit",
@@ -164,7 +168,7 @@
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/github/spec-kit",
-      "github": { "stars": 154484, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 154693, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "trail-of-bits-skills",
@@ -173,7 +177,7 @@
       "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/trailofbits/skills",
-      "github": { "stars": 8710, "license": "CC-BY-SA-4.0", "checked": "2026-12-08" }
+      "github": { "stars": 8727, "license": "CC-BY-SA-4.0", "checked": "2026-12-09" }
     },
     {
       "id": "claude-code-sandbox",
@@ -182,7 +186,7 @@
       "stage": "agent-isolation",
       "status": "adopt",
       "url": "https://github.com/anthropics/sandbox-runtime",
-      "github": { "stars": 7461, "license": "Apache-2.0", "checked": "2026-12-09" }
+      "github": { "stars": 7462, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "macos-ci-runner",
@@ -201,7 +205,7 @@
       "status": "trial",
       "platforms": ["ios","kmp"],
       "url": "https://github.com/openai/tart",
-      "github": { "stars": 8224, "license": "Other", "checked": "2026-12-09" }
+      "github": { "stars": 8225, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "xcode-host-bridge",
@@ -218,7 +222,7 @@
       "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/andrewyng/context-hub",
-      "github": { "stars": 13997, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 14001, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "context7",
@@ -227,7 +231,7 @@
       "stage": "agent-context",
       "status": "trial",
       "url": "https://github.com/upstash/context7",
-      "github": { "stars": 66091, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 66158, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "openviking",
@@ -236,7 +240,7 @@
       "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/volcengine/OpenViking",
-      "github": { "stars": 43372, "license": "AGPL-3.0", "checked": "2026-12-08" }
+      "github": { "stars": 43415, "license": "AGPL-3.0", "checked": "2026-12-09" }
     },
     {
       "id": "claude-mem",
@@ -245,7 +249,7 @@
       "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/thedotmack/claude-mem",
-      "github": { "stars": 122201, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 122298, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "mem0",
@@ -254,7 +258,7 @@
       "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/mem0ai/mem0",
-      "github": { "stars": 70214, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 70259, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "memory-md",
@@ -271,7 +275,7 @@
       "status": "trial",
       "platforms": ["kmp"],
       "url": "https://github.com/ronjunevaldoz/kmp-agent-skills",
-      "github": { "stars": 7, "license": "Other", "checked": "2026-12-08" }
+      "github": { "stars": 7, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "jetbrains-skills",
@@ -281,7 +285,7 @@
       "status": "adopt",
       "platforms": ["kmp","android"],
       "url": "https://github.com/JetBrains/skills",
-      "github": { "stars": 408, "license": null, "checked": "2026-12-08" }
+      "github": { "stars": 409, "license": null, "checked": "2026-12-09" }
     },
     {
       "id": "kmp-skills-by-filip",
@@ -291,7 +295,7 @@
       "status": "trial",
       "platforms": ["kmp"],
       "url": "https://github.com/filippkowalski/kmp-skills-by-filip",
-      "github": { "stars": 1, "license": "Other", "checked": "2026-12-08" }
+      "github": { "stars": 1, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "iammohdzaki-kmp-skills",
@@ -301,7 +305,7 @@
       "status": "assess",
       "platforms": ["kmp"],
       "url": "https://github.com/iammohdzaki/kmp-skills",
-      "github": { "stars": 5, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 5, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "android-skills",
@@ -311,7 +315,7 @@
       "status": "adopt",
       "platforms": ["android"],
       "url": "https://github.com/android/skills",
-      "github": { "stars": 10927, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 10942, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "kotlin-strict-compiler",
@@ -411,8 +415,8 @@
     },
     {
       "id": "periphery",
-      "name": "Periphery",
-      "detail": "Finds unused Swift code, which agents often leave behind. Now a commercial product; the open-source repository is archived. Decide if dead-code checks are worth a license.",
+      "name": "Periphery Pro",
+      "detail": "Finds unused Swift code, which agents often leave behind. Commercial successor of the archived open-source Periphery. Decide if dead-code checks are worth a license; swiftlint analyze covers unused imports and declarations for free.",
       "stage": "static-checks",
       "status": "assess",
       "platforms": ["ios"],
@@ -425,7 +429,7 @@
       "stage": "static-checks",
       "status": "adopt",
       "url": "https://github.com/gitleaks/gitleaks",
-      "github": { "stars": 31673, "license": "MIT", "checked": "2026-12-09" }
+      "github": { "stars": 31679, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "kmp-unit-test-baseline",
@@ -443,7 +447,8 @@
       "stage": "unit-testing",
       "status": "adopt",
       "platforms": ["kmp"],
-      "url": "https://ktor.io/docs/client-testing.html"
+      "url": "https://github.com/ktorio/ktor",
+      "github": { "stars": 14600, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "koin-test",
@@ -452,7 +457,8 @@
       "stage": "unit-testing",
       "status": "adopt",
       "platforms": ["kmp"],
-      "url": "https://insert-koin.io/docs/reference/koin-test/testing/"
+      "url": "https://github.com/InsertKoinIO/koin",
+      "github": { "stars": 10028, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "sqldelight-in-memory-test-driver",
@@ -461,7 +467,8 @@
       "stage": "unit-testing",
       "status": "adopt",
       "platforms": ["kmp"],
-      "url": "https://sqldelight.github.io/sqldelight/latest/multiplatform_sqlite/"
+      "url": "https://github.com/sqldelight/sqldelight",
+      "github": { "stars": 6908, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "robolectric",
@@ -470,7 +477,8 @@
       "stage": "unit-testing",
       "status": "adopt",
       "platforms": ["android"],
-      "url": "https://developer.android.com/training/testing/local-tests/robolectric"
+      "url": "https://github.com/robolectric/robolectric",
+      "github": { "stars": 6122, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "roborazzi",
@@ -480,7 +488,7 @@
       "status": "adopt",
       "platforms": ["android"],
       "url": "https://github.com/takahirom/roborazzi",
-      "github": { "stars": 1099, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 1100, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "compose-screenshot-testing",
@@ -499,7 +507,7 @@
       "status": "adopt",
       "platforms": ["ios"],
       "url": "https://github.com/pointfreeco/swift-snapshot-testing",
-      "github": { "stars": 4404, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 4404, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "android-cli",
@@ -518,7 +526,7 @@
       "status": "trial",
       "platforms": ["android"],
       "url": "https://github.com/amit-nayar/android-adb-skill",
-      "github": { "stars": 37, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 37, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "android-adb",
@@ -546,7 +554,7 @@
       "status": "adopt",
       "platforms": ["ios"],
       "url": "https://github.com/conorluddy/ios-simulator-skill",
-      "github": { "stars": 1354, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 1356, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "idb",
@@ -556,7 +564,7 @@
       "status": "trial",
       "platforms": ["ios"],
       "url": "https://github.com/meta/idb",
-      "github": { "stars": 5446, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 5450, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "xcodebuildmcp",
@@ -566,7 +574,7 @@
       "status": "assess",
       "platforms": ["ios"],
       "url": "https://github.com/getsentry/MobileBuildMCP",
-      "github": { "stars": 6631, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 6638, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "xcuitest",
@@ -584,7 +592,8 @@
       "stage": "ui-e2e-testing",
       "status": "adopt",
       "platforms": ["android","ios"],
-      "url": "https://maestro.dev/"
+      "url": "https://github.com/mobile-dev-inc/Maestro",
+      "github": { "stars": 16669, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "midscene",
@@ -593,7 +602,8 @@
       "stage": "ui-e2e-testing",
       "status": "trial",
       "platforms": ["android","ios"],
-      "url": "https://www.midscenejs.com/"
+      "url": "https://github.com/web-infra-dev/midscene",
+      "github": { "stars": 15910, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "mobile-mcp",
@@ -603,7 +613,7 @@
       "status": "assess",
       "platforms": ["android","ios"],
       "url": "https://github.com/mobile-next/mobile-mcp",
-      "github": { "stars": 11191, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 11227, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "firebase-app-testing-agent",
